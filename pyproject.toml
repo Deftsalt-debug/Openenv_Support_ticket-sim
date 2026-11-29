@@ -36,9 +36,12 @@ all = [
 [project.scripts]
 server = "server.app:main"
 
+[tool.setuptools]
+py-modules = ["models", "client"]
+
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["models*", "data*", "tasks*", "server*", "client*", "baseline*"]
+include = ["data*", "tasks*", "server*", "baseline*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
