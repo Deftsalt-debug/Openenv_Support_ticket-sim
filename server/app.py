@@ -21,7 +21,8 @@ from __future__ import annotations
 
 import asyncio
 import json
-import traceback
+import logging
+from time import monotonic
 import uuid
 from contextlib import asynccontextmanager
 from typing import Any, Dict, Optional
@@ -60,6 +61,34 @@ class HealthResponse(BaseModel):
 
 _sessions: Dict[str, SupportTriageEnvironment] = {}
 _default_env = SupportTriageEnvironment()
+# Opt in to independent HTTP episodes by sending X-Triage-Session: new on reset.
+# Legacy HTTP clients continue using the default environment.
+_http_sessions: Dict[str, SupportTriageEnvironment] = {}
+MAX_HTTP_SESSIONS = 64
+IDLE_SECONDS = 3600
+_last_use: Dict[str, float] = {}
+
+
+def expire_sessions() -> None:
+    now = monotonic()
+    for key, used in list(_last_use.items()):
+        if now - used >= IDLE_SECONDS:
+            _http_sessions.pop(key).close()
+            del _last_use[key]
+
+
+def http_environment(request: Request):
+    key = request.headers.get("x-triage-session")
+    expire_sessions()
+    if key is None:
+        return _default_env
+    if key in _http_sessions:
+        _last_use[key] = monotonic()
+    return _http_sessions.get(key)
+
+
+def invalid_session():
+    return JSONResponse(status_code=404, content={"error": "Session not found. Start a new episode."})
 
 
 def _get_or_create_session(session_id: str) -> SupportTriageEnvironment:
@@ -82,6 +111,10 @@ def _remove_session(session_id: str) -> None:
 async def lifespan(app: FastAPI):
     """Application lifespan: startup and shutdown hooks."""
     yield
+    for env in _http_sessions.values():
+        env.close()
+    _http_sessions.clear()
+    _last_use.clear()
     # Cleanup all sessions on shutdown
     for sid in list(_sessions.keys()):
         _remove_session(sid)
@@ -135,6 +168,17 @@ async def metadata():
     return JSONResponse(content=_default_env.get_metadata())
 
 
+@app.delete("/session")
+async def close_http_session(request: Request):
+    key = request.headers.get("x-triage-session")
+    if not key or key not in _http_sessions:
+        return invalid_session()
+    del _last_use[key]
+    env = _http_sessions.pop(key)
+    env.close()
+    return {"closed": True}
+
+
 @app.post("/reset")
 async def reset(request: Request):
     """
@@ -147,31 +191,51 @@ async def reset(request: Request):
     """
     try:
         # Parse body — accept empty POST, partial JSON, or full JSON
-        try:
-            body = await request.json()
-        except Exception:
-            body = {}
+        raw = await request.body()
+        body = json.loads(raw) if raw.strip() else {}
+        if not isinstance(body, dict):
+            return JSONResponse(status_code=400, content={"error": "Expected a JSON object."})
+        expire_sessions()
 
         task_id = body.get("task_id", "task_1") if isinstance(body, dict) else "task_1"
         seed = body.get("seed", 42) if isinstance(body, dict) else 42
 
-        obs = _default_env.reset(task_id=str(task_id), seed=int(seed))
+        key = request.headers.get("x-triage-session")
+        if key != "new" and http_environment(request) is None:
+            return invalid_session()
+        if key == "new" and len(_http_sessions) >= MAX_HTTP_SESSIONS:
+            return JSONResponse(status_code=503, content={"error": "Close an unused session first."})
+        # Validate before replacing any active episode.
+        env = SupportTriageEnvironment()
+        obs = env.reset(task_id=str(task_id), seed=int(seed))
+        if key is not None:
+            if key == "new":
+                key = uuid.uuid4().hex
+            else:
+                _http_sessions[key].close()
+            _http_sessions[key] = env
+            _last_use[key] = monotonic()
+        else:
+            global _default_env
+            _default_env.close()
+            _default_env = env
         obs_dict = obs.model_dump()
 
         # Return observation at top level (OpenEnv spec format)
         # Also include observation/reward/done/info for backward compat
         return JSONResponse(content={
             **obs_dict,
+            **({"session_id": key} if key else {}),
             "observation": obs_dict,
             "reward": obs.reward,
             "done": obs.done,
             "info": obs.metadata,
         })
-    except Exception as e:
-        return JSONResponse(
-            status_code=400,
-            content={"error": str(e), "traceback": traceback.format_exc()},
-        )
+    except (ValueError, TypeError, KeyError, OverflowError):
+        return JSONResponse(status_code=400, content={"error": "Check the task ID and integer seed."})
+    except Exception:
+        logging.exception("Unexpected episode initialization error")
+        return JSONResponse(status_code=500, content={"error": "Episode initialization failed."})
 
 
 @app.post("/step")
@@ -190,6 +254,11 @@ async def step(request: Request):
                 content={"error": "Request body must be JSON with an 'action' field."},
             )
 
+        env = http_environment(request)
+        if env is None:
+            return invalid_session()
+        if not isinstance(body, dict):
+            return JSONResponse(status_code=400, content={"error": "Expected a JSON object."})
         # Accept both {"action": {...}} and direct action fields
         if "action" in body and isinstance(body["action"], dict):
             action_data = body["action"]
@@ -197,7 +266,7 @@ async def step(request: Request):
             action_data = body
 
         action = TriageAction(**action_data)
-        obs = _default_env.step(action=action)
+        obs = env.step(action=action)
         obs_dict = obs.model_dump()
 
         return JSONResponse(content={
@@ -212,17 +281,20 @@ async def step(request: Request):
             status_code=400,
             content={"error": str(e)},
         )
-    except Exception as e:
-        return JSONResponse(
-            status_code=500,
-            content={"error": str(e), "traceback": traceback.format_exc()},
-        )
+    except (ValueError, TypeError):
+        return JSONResponse(status_code=400, content={"error": "Check the action fields and values."})
+    except Exception:
+        logging.exception("Unexpected episode error")
+        return JSONResponse(status_code=500, content={"error": "Episode update failed."})
 
 
 @app.get("/state")
-async def get_state():
+async def get_state(request: Request):
     """Return the current episode state."""
-    state = _default_env.state
+    env = http_environment(request)
+    if env is None:
+        return invalid_session()
+    state = env.state
     return JSONResponse(content=state.model_dump())
 
 

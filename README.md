@@ -288,3 +288,11 @@ Connect to `ws://host:8000/ws` for persistent sessions. Send JSON messages:
 ## License
 
 BSD-3-Clause
+
+### Independent HTTP episodes
+
+Send `X-Triage-Session: new` to `POST /reset`. Keep the returned `session_id`
+private and use it as the header value on subsequent reset, step, state and
+`DELETE /session` requests. Close the session when done. The process holds
+up to 64 isolated HTTP sessions in memory. Slots expire after one idle hour and are reclaimed on subsequent requests. Use one worker or sticky routing.
+Requests without the header share the legacy episode. WebSockets stay independent.
