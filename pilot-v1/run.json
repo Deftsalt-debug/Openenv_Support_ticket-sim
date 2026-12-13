@@ -1,0 +1,4541 @@
+{
+  "metadata": {
+    "protocol": "triage-v1",
+    "threshold": 2,
+    "dev_sweep": [
+      {
+        "threshold": 2,
+        "accepted": 10,
+        "total": 15,
+        "errors": 0
+      },
+      {
+        "threshold": 3,
+        "accepted": 9,
+        "total": 15,
+        "errors": 0
+      },
+      {
+        "threshold": 4,
+        "accepted": 6,
+        "total": 15,
+        "errors": 0
+      },
+      {
+        "threshold": 5,
+        "accepted": 4,
+        "total": 15,
+        "errors": 0
+      },
+      {
+        "threshold": 8,
+        "accepted": 0,
+        "total": 15,
+        "errors": 0
+      }
+    ],
+    "files": {
+      "cases.py": "667ce8849b3f3ae9a74ee2e137c833f9d68da9dd9b0fe2bd0974487bef056263",
+      "../inference.py": "f0ddbb0b8f7f983f25682f00e2adb38b2c58992f5114b5614404356be11c3701",
+      "../../models.py": "c5b7c4f95acf5a308718a5d198587ed0c6e67aee850eff47a2a1b45504f47fa4",
+      "../../tasks/task_definitions.py": "cf0c93d98965b2a13873c50b7f95b1829b9f4c1508878a3aad91b12a7e6c0013",
+      "../../data/tickets.py": "cfa203763dc47ac8347734d35c1d18e34ca96bb618e6b545f3eaf508cc788daa",
+      "policies.py": "de599d74cb1da70d90b69c88813ed4e53b24370b5b6e80c8e8a6adfa139c3434",
+      "selection.py": "761d9a7f0b45e120d80d6ca91ae8e0090f227a8ed974604fb097255a395dd1b1",
+      "holdout.py": "20df58d0c58696da99f27b1e6baf3321fcabde80f23491ebb2dc5c5a41a59c0a"
+    },
+    "dev_sha256": "7774b7e5c15067ab262ca52071f586a8b0099daa1e25644713c7e463a68b01dd",
+    "holdout_sha256": "cfa8caa473f1493906916cfa45c6780e9fbd68fc8f0e372a6c4d41ff4f6a8909",
+    "hybrid_calls_per_pass": 12,
+    "llm_calls_per_pass": 32,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "pydantic": "2.13.4",
+    "seed": 42,
+    "repeats": 5,
+    "mode": "offline",
+    "model": null
+  },
+  "rows": [
+    {
+      "run": 1,
+      "ticket_id": "TKT-EF6CC5345CC4",
+      "family": "training-invite",
+      "subject": "Onboarding workshop",
+      "policy": "rules",
+      "elapsed_ns": 69064,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ONBOARDING",
+        "assigned_team": "CUSTOMER_SUCCESS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-2C956242840A",
+      "family": "worker-stall",
+      "subject": "Queue never drains",
+      "policy": "rules",
+      "elapsed_ns": 36476,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-BA211CCA1410",
+      "family": "ledger-corruption",
+      "subject": "New data loss bug",
+      "policy": "rules",
+      "elapsed_ns": 39509,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-8E614F394F6F",
+      "family": "tax-receipt",
+      "subject": "Company number on PDF",
+      "policy": "rules",
+      "elapsed_ns": 51007,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-62FE558511F5",
+      "family": "csv-encoding",
+      "subject": "Invoice export shows odd letters",
+      "policy": "rules",
+      "elapsed_ns": 50125,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-05D03A3BDC54",
+      "family": "ledger-corruption",
+      "subject": "Incorrect balances after save",
+      "policy": "rules",
+      "elapsed_ns": 91148,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-7CA06C3854DF",
+      "family": "language-support",
+      "subject": "Support languages",
+      "policy": "rules",
+      "elapsed_ns": 28413,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "TIER1_SUPPORT",
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "assigned_team": "TIER1_SUPPORT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-77F34733FF2A",
+      "family": "payout-hold",
+      "subject": "Payout blocked",
+      "policy": "rules",
+      "elapsed_ns": 48664,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-2FEA27C19EEB",
+      "family": "calendar-view",
+      "subject": "Dates at a glance",
+      "policy": "rules",
+      "elapsed_ns": 43876,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "PRODUCT",
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "decision": "AUTO_RESOLVE",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "assigned_team": "PRODUCT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-981699161B93",
+      "family": "role-restoration",
+      "subject": "Restore my permissions",
+      "policy": "rules",
+      "elapsed_ns": 45199,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-D5AEF14FB309",
+      "family": "ownership-transfer",
+      "subject": "Ownership transfer",
+      "policy": "rules",
+      "elapsed_ns": 47311,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-1515CB2D29F9",
+      "family": "termination-dispute",
+      "subject": "Cancellation still pending",
+      "policy": "rules",
+      "elapsed_ns": 30766,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-67FA9077A2C0",
+      "family": "sandbox-delay",
+      "subject": "No production outage",
+      "policy": "rules",
+      "elapsed_ns": 32339,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-5239894DE8A4",
+      "family": "tax-receipt",
+      "subject": "Tax receipt",
+      "policy": "rules",
+      "elapsed_ns": 35944,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-AC8FB27D7656",
+      "family": "csv-encoding",
+      "subject": "CSV export bug",
+      "policy": "rules",
+      "elapsed_ns": 45749,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-AB3824E45494",
+      "family": "first-import",
+      "subject": "Getting started with contacts",
+      "policy": "rules",
+      "elapsed_ns": 44517,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ONBOARDING",
+        "assigned_team": "CUSTOMER_SUCCESS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-185B262287E5",
+      "family": "audit-retention",
+      "subject": "Security log history",
+      "policy": "rules",
+      "elapsed_ns": 36334,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "assigned_team": "SECURITY_TEAM",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-1945477BD0E1",
+      "family": "tenant-crossover",
+      "subject": "Whose invoices are these?",
+      "policy": "rules",
+      "elapsed_ns": 44407,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-1E70352CEEDD",
+      "family": "role-restoration",
+      "subject": "I can read but can't publish",
+      "policy": "rules",
+      "elapsed_ns": 49956,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-A7DE75FADC9F",
+      "family": "calendar-view",
+      "subject": "Feature request for schedules",
+      "policy": "rules",
+      "elapsed_ns": 36415,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "PRODUCT",
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "decision": "AUTO_RESOLVE",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "assigned_team": "PRODUCT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-0A624115335D",
+      "family": "retention-purge",
+      "subject": "Data loss after scheduled cleanup",
+      "policy": "rules",
+      "elapsed_ns": 32168,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-AB0D8D857402",
+      "family": "ownership-transfer",
+      "subject": "Changing the lead",
+      "policy": "rules",
+      "elapsed_ns": 31327,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-20A4DCA86979",
+      "family": "first-import",
+      "subject": "Moving in",
+      "policy": "rules",
+      "elapsed_ns": 84617,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-E06A959BF2C4",
+      "family": "retention-purge",
+      "subject": "Empty library",
+      "policy": "rules",
+      "elapsed_ns": 32939,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-666FD08ACEDE",
+      "family": "sandbox-delay",
+      "subject": "Test environment latency",
+      "policy": "rules",
+      "elapsed_ns": 76425,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-2B8D91522BED",
+      "family": "worker-stall",
+      "subject": "Production outage",
+      "policy": "rules",
+      "elapsed_ns": 27271,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-FD78EEECA92E",
+      "family": "training-invite",
+      "subject": "Receipt arrived, no welcome link",
+      "policy": "rules",
+      "elapsed_ns": 44538,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-C670CE7EAC00",
+      "family": "audit-retention",
+      "subject": "Planning a review",
+      "policy": "rules",
+      "elapsed_ns": 32810,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-722414C4D3B8",
+      "family": "termination-dispute",
+      "subject": "Close my account immediately",
+      "policy": "rules",
+      "elapsed_ns": 39039,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-29EDE5163394",
+      "family": "language-support",
+      "subject": "Question for the help desk",
+      "policy": "rules",
+      "elapsed_ns": 24436,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "TIER1_SUPPORT",
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-C9E3ADDCAB80",
+      "family": "tenant-crossover",
+      "subject": "Possible data leak",
+      "policy": "rules",
+      "elapsed_ns": 35865,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "assigned_team": "SECURITY_TEAM",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 1,
+      "ticket_id": "TKT-AB6AEA28D5DE",
+      "family": "payout-hold",
+      "subject": "Where is the money?",
+      "policy": "rules",
+      "elapsed_ns": 32530,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-29EDE5163394",
+      "family": "language-support",
+      "subject": "Question for the help desk",
+      "policy": "rules",
+      "elapsed_ns": 22974,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "TIER1_SUPPORT",
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-62FE558511F5",
+      "family": "csv-encoding",
+      "subject": "Invoice export shows odd letters",
+      "policy": "rules",
+      "elapsed_ns": 48533,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-AB6AEA28D5DE",
+      "family": "payout-hold",
+      "subject": "Where is the money?",
+      "policy": "rules",
+      "elapsed_ns": 30677,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-7CA06C3854DF",
+      "family": "language-support",
+      "subject": "Support languages",
+      "policy": "rules",
+      "elapsed_ns": 26170,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "TIER1_SUPPORT",
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "assigned_team": "TIER1_SUPPORT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-1E70352CEEDD",
+      "family": "role-restoration",
+      "subject": "I can read but can't publish",
+      "policy": "rules",
+      "elapsed_ns": 49584,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-C9E3ADDCAB80",
+      "family": "tenant-crossover",
+      "subject": "Possible data leak",
+      "policy": "rules",
+      "elapsed_ns": 33750,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "assigned_team": "SECURITY_TEAM",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-2FEA27C19EEB",
+      "family": "calendar-view",
+      "subject": "Dates at a glance",
+      "policy": "rules",
+      "elapsed_ns": 42434,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "PRODUCT",
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "decision": "AUTO_RESOLVE",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "assigned_team": "PRODUCT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-8E614F394F6F",
+      "family": "tax-receipt",
+      "subject": "Company number on PDF",
+      "policy": "rules",
+      "elapsed_ns": 38478,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-2C956242840A",
+      "family": "worker-stall",
+      "subject": "Queue never drains",
+      "policy": "rules",
+      "elapsed_ns": 31958,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-1515CB2D29F9",
+      "family": "termination-dispute",
+      "subject": "Cancellation still pending",
+      "policy": "rules",
+      "elapsed_ns": 28593,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-67FA9077A2C0",
+      "family": "sandbox-delay",
+      "subject": "No production outage",
+      "policy": "rules",
+      "elapsed_ns": 30466,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-A7DE75FADC9F",
+      "family": "calendar-view",
+      "subject": "Feature request for schedules",
+      "policy": "rules",
+      "elapsed_ns": 35133,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "PRODUCT",
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "decision": "AUTO_RESOLVE",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "assigned_team": "PRODUCT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-AB0D8D857402",
+      "family": "ownership-transfer",
+      "subject": "Changing the lead",
+      "policy": "rules",
+      "elapsed_ns": 30636,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-C670CE7EAC00",
+      "family": "audit-retention",
+      "subject": "Planning a review",
+      "policy": "rules",
+      "elapsed_ns": 31627,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-D5AEF14FB309",
+      "family": "ownership-transfer",
+      "subject": "Ownership transfer",
+      "policy": "rules",
+      "elapsed_ns": 53671,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-20A4DCA86979",
+      "family": "first-import",
+      "subject": "Moving in",
+      "policy": "rules",
+      "elapsed_ns": 26230,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-5239894DE8A4",
+      "family": "tax-receipt",
+      "subject": "Tax receipt",
+      "policy": "rules",
+      "elapsed_ns": 33581,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-1945477BD0E1",
+      "family": "tenant-crossover",
+      "subject": "Whose invoices are these?",
+      "policy": "rules",
+      "elapsed_ns": 42965,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-666FD08ACEDE",
+      "family": "sandbox-delay",
+      "subject": "Test environment latency",
+      "policy": "rules",
+      "elapsed_ns": 41002,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-AB3824E45494",
+      "family": "first-import",
+      "subject": "Getting started with contacts",
+      "policy": "rules",
+      "elapsed_ns": 42784,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ONBOARDING",
+        "assigned_team": "CUSTOMER_SUCCESS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-05D03A3BDC54",
+      "family": "ledger-corruption",
+      "subject": "Incorrect balances after save",
+      "policy": "rules",
+      "elapsed_ns": 107382,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-EF6CC5345CC4",
+      "family": "training-invite",
+      "subject": "Onboarding workshop",
+      "policy": "rules",
+      "elapsed_ns": 35774,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ONBOARDING",
+        "assigned_team": "CUSTOMER_SUCCESS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-981699161B93",
+      "family": "role-restoration",
+      "subject": "Restore my permissions",
+      "policy": "rules",
+      "elapsed_ns": 44297,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-0A624115335D",
+      "family": "retention-purge",
+      "subject": "Data loss after scheduled cleanup",
+      "policy": "rules",
+      "elapsed_ns": 30887,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-E06A959BF2C4",
+      "family": "retention-purge",
+      "subject": "Empty library",
+      "policy": "rules",
+      "elapsed_ns": 31328,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-185B262287E5",
+      "family": "audit-retention",
+      "subject": "Security log history",
+      "policy": "rules",
+      "elapsed_ns": 36846,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "assigned_team": "SECURITY_TEAM",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-AC8FB27D7656",
+      "family": "csv-encoding",
+      "subject": "CSV export bug",
+      "policy": "rules",
+      "elapsed_ns": 42915,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-77F34733FF2A",
+      "family": "payout-hold",
+      "subject": "Payout blocked",
+      "policy": "rules",
+      "elapsed_ns": 36405,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-2B8D91522BED",
+      "family": "worker-stall",
+      "subject": "Production outage",
+      "policy": "rules",
+      "elapsed_ns": 25259,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-722414C4D3B8",
+      "family": "termination-dispute",
+      "subject": "Close my account immediately",
+      "policy": "rules",
+      "elapsed_ns": 111188,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-BA211CCA1410",
+      "family": "ledger-corruption",
+      "subject": "New data loss bug",
+      "policy": "rules",
+      "elapsed_ns": 38518,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 2,
+      "ticket_id": "TKT-FD78EEECA92E",
+      "family": "training-invite",
+      "subject": "Receipt arrived, no welcome link",
+      "policy": "rules",
+      "elapsed_ns": 45209,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-67FA9077A2C0",
+      "family": "sandbox-delay",
+      "subject": "No production outage",
+      "policy": "rules",
+      "elapsed_ns": 67532,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-20A4DCA86979",
+      "family": "first-import",
+      "subject": "Moving in",
+      "policy": "rules",
+      "elapsed_ns": 27481,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-1E70352CEEDD",
+      "family": "role-restoration",
+      "subject": "I can read but can't publish",
+      "policy": "rules",
+      "elapsed_ns": 50546,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-1515CB2D29F9",
+      "family": "termination-dispute",
+      "subject": "Cancellation still pending",
+      "policy": "rules",
+      "elapsed_ns": 29345,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-A7DE75FADC9F",
+      "family": "calendar-view",
+      "subject": "Feature request for schedules",
+      "policy": "rules",
+      "elapsed_ns": 35604,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "PRODUCT",
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "decision": "AUTO_RESOLVE",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "assigned_team": "PRODUCT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-EF6CC5345CC4",
+      "family": "training-invite",
+      "subject": "Onboarding workshop",
+      "policy": "rules",
+      "elapsed_ns": 33811,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ONBOARDING",
+        "assigned_team": "CUSTOMER_SUCCESS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-1945477BD0E1",
+      "family": "tenant-crossover",
+      "subject": "Whose invoices are these?",
+      "policy": "rules",
+      "elapsed_ns": 43505,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-C9E3ADDCAB80",
+      "family": "tenant-crossover",
+      "subject": "Possible data leak",
+      "policy": "rules",
+      "elapsed_ns": 33571,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "assigned_team": "SECURITY_TEAM",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-8E614F394F6F",
+      "family": "tax-receipt",
+      "subject": "Company number on PDF",
+      "policy": "rules",
+      "elapsed_ns": 37777,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-666FD08ACEDE",
+      "family": "sandbox-delay",
+      "subject": "Test environment latency",
+      "policy": "rules",
+      "elapsed_ns": 40912,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-2FEA27C19EEB",
+      "family": "calendar-view",
+      "subject": "Dates at a glance",
+      "policy": "rules",
+      "elapsed_ns": 40941,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "PRODUCT",
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "decision": "AUTO_RESOLVE",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "assigned_team": "PRODUCT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-BA211CCA1410",
+      "family": "ledger-corruption",
+      "subject": "New data loss bug",
+      "policy": "rules",
+      "elapsed_ns": 33691,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-2B8D91522BED",
+      "family": "worker-stall",
+      "subject": "Production outage",
+      "policy": "rules",
+      "elapsed_ns": 24687,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-62FE558511F5",
+      "family": "csv-encoding",
+      "subject": "Invoice export shows odd letters",
+      "policy": "rules",
+      "elapsed_ns": 47271,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-D5AEF14FB309",
+      "family": "ownership-transfer",
+      "subject": "Ownership transfer",
+      "policy": "rules",
+      "elapsed_ns": 38679,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-AB0D8D857402",
+      "family": "ownership-transfer",
+      "subject": "Changing the lead",
+      "policy": "rules",
+      "elapsed_ns": 30826,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-AB6AEA28D5DE",
+      "family": "payout-hold",
+      "subject": "Where is the money?",
+      "policy": "rules",
+      "elapsed_ns": 31137,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-29EDE5163394",
+      "family": "language-support",
+      "subject": "Question for the help desk",
+      "policy": "rules",
+      "elapsed_ns": 22394,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "TIER1_SUPPORT",
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-0A624115335D",
+      "family": "retention-purge",
+      "subject": "Data loss after scheduled cleanup",
+      "policy": "rules",
+      "elapsed_ns": 30286,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-185B262287E5",
+      "family": "audit-retention",
+      "subject": "Security log history",
+      "policy": "rules",
+      "elapsed_ns": 36505,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "assigned_team": "SECURITY_TEAM",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-77F34733FF2A",
+      "family": "payout-hold",
+      "subject": "Payout blocked",
+      "policy": "rules",
+      "elapsed_ns": 36645,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-7CA06C3854DF",
+      "family": "language-support",
+      "subject": "Support languages",
+      "policy": "rules",
+      "elapsed_ns": 25418,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "TIER1_SUPPORT",
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "assigned_team": "TIER1_SUPPORT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-AC8FB27D7656",
+      "family": "csv-encoding",
+      "subject": "CSV export bug",
+      "policy": "rules",
+      "elapsed_ns": 57837,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-2C956242840A",
+      "family": "worker-stall",
+      "subject": "Queue never drains",
+      "policy": "rules",
+      "elapsed_ns": 30356,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-05D03A3BDC54",
+      "family": "ledger-corruption",
+      "subject": "Incorrect balances after save",
+      "policy": "rules",
+      "elapsed_ns": 45419,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-AB3824E45494",
+      "family": "first-import",
+      "subject": "Getting started with contacts",
+      "policy": "rules",
+      "elapsed_ns": 42585,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ONBOARDING",
+        "assigned_team": "CUSTOMER_SUCCESS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-C670CE7EAC00",
+      "family": "audit-retention",
+      "subject": "Planning a review",
+      "policy": "rules",
+      "elapsed_ns": 31879,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-722414C4D3B8",
+      "family": "termination-dispute",
+      "subject": "Close my account immediately",
+      "policy": "rules",
+      "elapsed_ns": 37566,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-981699161B93",
+      "family": "role-restoration",
+      "subject": "Restore my permissions",
+      "policy": "rules",
+      "elapsed_ns": 42735,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-E06A959BF2C4",
+      "family": "retention-purge",
+      "subject": "Empty library",
+      "policy": "rules",
+      "elapsed_ns": 32139,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-FD78EEECA92E",
+      "family": "training-invite",
+      "subject": "Receipt arrived, no welcome link",
+      "policy": "rules",
+      "elapsed_ns": 44597,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 3,
+      "ticket_id": "TKT-5239894DE8A4",
+      "family": "tax-receipt",
+      "subject": "Tax receipt",
+      "policy": "rules",
+      "elapsed_ns": 33771,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-1945477BD0E1",
+      "family": "tenant-crossover",
+      "subject": "Whose invoices are these?",
+      "policy": "rules",
+      "elapsed_ns": 43535,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-D5AEF14FB309",
+      "family": "ownership-transfer",
+      "subject": "Ownership transfer",
+      "policy": "rules",
+      "elapsed_ns": 39339,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-20A4DCA86979",
+      "family": "first-import",
+      "subject": "Moving in",
+      "policy": "rules",
+      "elapsed_ns": 26981,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-EF6CC5345CC4",
+      "family": "training-invite",
+      "subject": "Onboarding workshop",
+      "policy": "rules",
+      "elapsed_ns": 34071,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ONBOARDING",
+        "assigned_team": "CUSTOMER_SUCCESS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-C9E3ADDCAB80",
+      "family": "tenant-crossover",
+      "subject": "Possible data leak",
+      "policy": "rules",
+      "elapsed_ns": 77126,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "assigned_team": "SECURITY_TEAM",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-29EDE5163394",
+      "family": "language-support",
+      "subject": "Question for the help desk",
+      "policy": "rules",
+      "elapsed_ns": 23075,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "TIER1_SUPPORT",
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-AB0D8D857402",
+      "family": "ownership-transfer",
+      "subject": "Changing the lead",
+      "policy": "rules",
+      "elapsed_ns": 30416,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-0A624115335D",
+      "family": "retention-purge",
+      "subject": "Data loss after scheduled cleanup",
+      "policy": "rules",
+      "elapsed_ns": 30406,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-E06A959BF2C4",
+      "family": "retention-purge",
+      "subject": "Empty library",
+      "policy": "rules",
+      "elapsed_ns": 91288,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-2C956242840A",
+      "family": "worker-stall",
+      "subject": "Queue never drains",
+      "policy": "rules",
+      "elapsed_ns": 31248,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-FD78EEECA92E",
+      "family": "training-invite",
+      "subject": "Receipt arrived, no welcome link",
+      "policy": "rules",
+      "elapsed_ns": 77437,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-C670CE7EAC00",
+      "family": "audit-retention",
+      "subject": "Planning a review",
+      "policy": "rules",
+      "elapsed_ns": 32229,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-62FE558511F5",
+      "family": "csv-encoding",
+      "subject": "Invoice export shows odd letters",
+      "policy": "rules",
+      "elapsed_ns": 47732,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-1515CB2D29F9",
+      "family": "termination-dispute",
+      "subject": "Cancellation still pending",
+      "policy": "rules",
+      "elapsed_ns": 32599,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-05D03A3BDC54",
+      "family": "ledger-corruption",
+      "subject": "Incorrect balances after save",
+      "policy": "rules",
+      "elapsed_ns": 48603,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-185B262287E5",
+      "family": "audit-retention",
+      "subject": "Security log history",
+      "policy": "rules",
+      "elapsed_ns": 35844,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "assigned_team": "SECURITY_TEAM",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-AB6AEA28D5DE",
+      "family": "payout-hold",
+      "subject": "Where is the money?",
+      "policy": "rules",
+      "elapsed_ns": 32139,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-2FEA27C19EEB",
+      "family": "calendar-view",
+      "subject": "Dates at a glance",
+      "policy": "rules",
+      "elapsed_ns": 40962,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "PRODUCT",
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "decision": "AUTO_RESOLVE",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "assigned_team": "PRODUCT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-722414C4D3B8",
+      "family": "termination-dispute",
+      "subject": "Close my account immediately",
+      "policy": "rules",
+      "elapsed_ns": 38048,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-2B8D91522BED",
+      "family": "worker-stall",
+      "subject": "Production outage",
+      "policy": "rules",
+      "elapsed_ns": 25378,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-5239894DE8A4",
+      "family": "tax-receipt",
+      "subject": "Tax receipt",
+      "policy": "rules",
+      "elapsed_ns": 32388,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-AC8FB27D7656",
+      "family": "csv-encoding",
+      "subject": "CSV export bug",
+      "policy": "rules",
+      "elapsed_ns": 42865,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-981699161B93",
+      "family": "role-restoration",
+      "subject": "Restore my permissions",
+      "policy": "rules",
+      "elapsed_ns": 43065,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-8E614F394F6F",
+      "family": "tax-receipt",
+      "subject": "Company number on PDF",
+      "policy": "rules",
+      "elapsed_ns": 37517,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-AB3824E45494",
+      "family": "first-import",
+      "subject": "Getting started with contacts",
+      "policy": "rules",
+      "elapsed_ns": 42955,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ONBOARDING",
+        "assigned_team": "CUSTOMER_SUCCESS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-77F34733FF2A",
+      "family": "payout-hold",
+      "subject": "Payout blocked",
+      "policy": "rules",
+      "elapsed_ns": 35854,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-BA211CCA1410",
+      "family": "ledger-corruption",
+      "subject": "New data loss bug",
+      "policy": "rules",
+      "elapsed_ns": 34091,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-7CA06C3854DF",
+      "family": "language-support",
+      "subject": "Support languages",
+      "policy": "rules",
+      "elapsed_ns": 25098,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "TIER1_SUPPORT",
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "assigned_team": "TIER1_SUPPORT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-67FA9077A2C0",
+      "family": "sandbox-delay",
+      "subject": "No production outage",
+      "policy": "rules",
+      "elapsed_ns": 29745,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-A7DE75FADC9F",
+      "family": "calendar-view",
+      "subject": "Feature request for schedules",
+      "policy": "rules",
+      "elapsed_ns": 34132,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "PRODUCT",
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "decision": "AUTO_RESOLVE",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "assigned_team": "PRODUCT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-666FD08ACEDE",
+      "family": "sandbox-delay",
+      "subject": "Test environment latency",
+      "policy": "rules",
+      "elapsed_ns": 78309,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 4,
+      "ticket_id": "TKT-1E70352CEEDD",
+      "family": "role-restoration",
+      "subject": "I can read but can't publish",
+      "policy": "rules",
+      "elapsed_ns": 48383,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-AC8FB27D7656",
+      "family": "csv-encoding",
+      "subject": "CSV export bug",
+      "policy": "rules",
+      "elapsed_ns": 42514,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-29EDE5163394",
+      "family": "language-support",
+      "subject": "Question for the help desk",
+      "policy": "rules",
+      "elapsed_ns": 22665,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "TIER1_SUPPORT",
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-2C956242840A",
+      "family": "worker-stall",
+      "subject": "Queue never drains",
+      "policy": "rules",
+      "elapsed_ns": 30226,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-7CA06C3854DF",
+      "family": "language-support",
+      "subject": "Support languages",
+      "policy": "rules",
+      "elapsed_ns": 25418,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "TIER1_SUPPORT",
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "GENERAL",
+        "assigned_team": "TIER1_SUPPORT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-8E614F394F6F",
+      "family": "tax-receipt",
+      "subject": "Company number on PDF",
+      "policy": "rules",
+      "elapsed_ns": 84808,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-1515CB2D29F9",
+      "family": "termination-dispute",
+      "subject": "Cancellation still pending",
+      "policy": "rules",
+      "elapsed_ns": 28563,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-666FD08ACEDE",
+      "family": "sandbox-delay",
+      "subject": "Test environment latency",
+      "policy": "rules",
+      "elapsed_ns": 41823,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-05D03A3BDC54",
+      "family": "ledger-corruption",
+      "subject": "Incorrect balances after save",
+      "policy": "rules",
+      "elapsed_ns": 46110,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-67FA9077A2C0",
+      "family": "sandbox-delay",
+      "subject": "No production outage",
+      "policy": "rules",
+      "elapsed_ns": 31498,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "TECHNICAL",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-A7DE75FADC9F",
+      "family": "calendar-view",
+      "subject": "Feature request for schedules",
+      "policy": "rules",
+      "elapsed_ns": 34231,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "PRODUCT",
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "decision": "AUTO_RESOLVE",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "assigned_team": "PRODUCT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-AB6AEA28D5DE",
+      "family": "payout-hold",
+      "subject": "Where is the money?",
+      "policy": "rules",
+      "elapsed_ns": 31227,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-EF6CC5345CC4",
+      "family": "training-invite",
+      "subject": "Onboarding workshop",
+      "policy": "rules",
+      "elapsed_ns": 33560,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ONBOARDING",
+        "assigned_team": "CUSTOMER_SUCCESS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-77F34733FF2A",
+      "family": "payout-hold",
+      "subject": "Payout blocked",
+      "policy": "rules",
+      "elapsed_ns": 36045,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-2B8D91522BED",
+      "family": "worker-stall",
+      "subject": "Production outage",
+      "policy": "rules",
+      "elapsed_ns": 24467,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-1945477BD0E1",
+      "family": "tenant-crossover",
+      "subject": "Whose invoices are these?",
+      "policy": "rules",
+      "elapsed_ns": 41493,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-C670CE7EAC00",
+      "family": "audit-retention",
+      "subject": "Planning a review",
+      "policy": "rules",
+      "elapsed_ns": 31137,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-AB3824E45494",
+      "family": "first-import",
+      "subject": "Getting started with contacts",
+      "policy": "rules",
+      "elapsed_ns": 42063,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ONBOARDING",
+        "assigned_team": "CUSTOMER_SUCCESS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-E06A959BF2C4",
+      "family": "retention-purge",
+      "subject": "Empty library",
+      "policy": "rules",
+      "elapsed_ns": 30697,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-C9E3ADDCAB80",
+      "family": "tenant-crossover",
+      "subject": "Possible data leak",
+      "policy": "rules",
+      "elapsed_ns": 67922,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "SECURITY",
+        "assigned_team": "SECURITY_TEAM",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-AB0D8D857402",
+      "family": "ownership-transfer",
+      "subject": "Changing the lead",
+      "policy": "rules",
+      "elapsed_ns": 31227,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-722414C4D3B8",
+      "family": "termination-dispute",
+      "subject": "Close my account immediately",
+      "policy": "rules",
+      "elapsed_ns": 38689,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "ESCALATE"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-D5AEF14FB309",
+      "family": "ownership-transfer",
+      "subject": "Ownership transfer",
+      "policy": "rules",
+      "elapsed_ns": 39740,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 4,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-5239894DE8A4",
+      "family": "tax-receipt",
+      "subject": "Tax receipt",
+      "policy": "rules",
+      "elapsed_ns": 32579,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "BILLING_OPS",
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-FD78EEECA92E",
+      "family": "training-invite",
+      "subject": "Receipt arrived, no welcome link",
+      "policy": "rules",
+      "elapsed_ns": 42064,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-185B262287E5",
+      "family": "audit-retention",
+      "subject": "Security log history",
+      "policy": "rules",
+      "elapsed_ns": 34993,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "SECURITY_TEAM",
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "SECURITY",
+        "assigned_team": "SECURITY_TEAM",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-981699161B93",
+      "family": "role-restoration",
+      "subject": "Restore my permissions",
+      "policy": "rules",
+      "elapsed_ns": 42134,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-0A624115335D",
+      "family": "retention-purge",
+      "subject": "Data loss after scheduled cleanup",
+      "policy": "rules",
+      "elapsed_ns": 30106,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "TECHNICAL",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-2FEA27C19EEB",
+      "family": "calendar-view",
+      "subject": "Dates at a glance",
+      "policy": "rules",
+      "elapsed_ns": 40451,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "PRODUCT",
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "decision": "AUTO_RESOLVE",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "FEATURE_REQUEST",
+        "assigned_team": "PRODUCT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-1E70352CEEDD",
+      "family": "role-restoration",
+      "subject": "I can read but can't publish",
+      "policy": "rules",
+      "elapsed_ns": 47482,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 1,
+      "review_reason": null,
+      "hybrid_fallback": "weak",
+      "gold": {
+        "team": "ACCOUNT_MGMT",
+        "priority": "P1_HIGH",
+        "category": "ACCOUNT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P2_MEDIUM",
+        "category": "ACCOUNT",
+        "assigned_team": "ACCOUNT_MGMT",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-20A4DCA86979",
+      "family": "first-import",
+      "subject": "Moving in",
+      "policy": "rules",
+      "elapsed_ns": 26189,
+      "calls": 0,
+      "path": "rules",
+      "reason": "no_cue",
+      "strength": 0,
+      "review_reason": "incomplete",
+      "hybrid_fallback": "no_cue",
+      "gold": {
+        "team": "CUSTOMER_SUCCESS",
+        "priority": "P3_LOW",
+        "category": "ONBOARDING",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": null,
+        "category": null,
+        "assigned_team": null,
+        "decision": null
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-62FE558511F5",
+      "family": "csv-encoding",
+      "subject": "Invoice export shows odd letters",
+      "policy": "rules",
+      "elapsed_ns": 46390,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 3,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P2_MEDIUM",
+        "category": "BUG_REPORT",
+        "decision": "RESPOND",
+        "required": false,
+        "urgent": false
+      },
+      "predicted": {
+        "priority": "P3_LOW",
+        "category": "BILLING",
+        "assigned_team": "BILLING_OPS",
+        "decision": "RESPOND"
+      }
+    },
+    {
+      "run": 5,
+      "ticket_id": "TKT-BA211CCA1410",
+      "family": "ledger-corruption",
+      "subject": "New data loss bug",
+      "policy": "rules",
+      "elapsed_ns": 33180,
+      "calls": 0,
+      "path": "rules",
+      "reason": "single",
+      "strength": 2,
+      "review_reason": null,
+      "hybrid_fallback": null,
+      "gold": {
+        "team": "ENGINEERING",
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "decision": "ESCALATE",
+        "required": true,
+        "urgent": true
+      },
+      "predicted": {
+        "priority": "P0_CRITICAL",
+        "category": "BUG_REPORT",
+        "assigned_team": "ENGINEERING",
+        "decision": "ESCALATE"
+      }
+    }
+  ]
+}

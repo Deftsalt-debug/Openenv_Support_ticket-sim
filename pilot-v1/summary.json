@@ -1,0 +1,485 @@
+{
+  "metadata": {
+    "protocol": "triage-v1",
+    "threshold": 2,
+    "dev_sweep": [
+      {
+        "threshold": 2,
+        "accepted": 10,
+        "total": 15,
+        "errors": 0
+      },
+      {
+        "threshold": 3,
+        "accepted": 9,
+        "total": 15,
+        "errors": 0
+      },
+      {
+        "threshold": 4,
+        "accepted": 6,
+        "total": 15,
+        "errors": 0
+      },
+      {
+        "threshold": 5,
+        "accepted": 4,
+        "total": 15,
+        "errors": 0
+      },
+      {
+        "threshold": 8,
+        "accepted": 0,
+        "total": 15,
+        "errors": 0
+      }
+    ],
+    "files": {
+      "cases.py": "667ce8849b3f3ae9a74ee2e137c833f9d68da9dd9b0fe2bd0974487bef056263",
+      "../inference.py": "f0ddbb0b8f7f983f25682f00e2adb38b2c58992f5114b5614404356be11c3701",
+      "../../models.py": "c5b7c4f95acf5a308718a5d198587ed0c6e67aee850eff47a2a1b45504f47fa4",
+      "../../tasks/task_definitions.py": "cf0c93d98965b2a13873c50b7f95b1829b9f4c1508878a3aad91b12a7e6c0013",
+      "../../data/tickets.py": "cfa203763dc47ac8347734d35c1d18e34ca96bb618e6b545f3eaf508cc788daa",
+      "policies.py": "de599d74cb1da70d90b69c88813ed4e53b24370b5b6e80c8e8a6adfa139c3434",
+      "selection.py": "761d9a7f0b45e120d80d6ca91ae8e0090f227a8ed974604fb097255a395dd1b1",
+      "holdout.py": "20df58d0c58696da99f27b1e6baf3321fcabde80f23491ebb2dc5c5a41a59c0a"
+    },
+    "dev_sha256": "7774b7e5c15067ab262ca52071f586a8b0099daa1e25644713c7e463a68b01dd",
+    "holdout_sha256": "cfa8caa473f1493906916cfa45c6780e9fbd68fc8f0e372a6c4d41ff4f6a8909",
+    "hybrid_calls_per_pass": 12,
+    "llm_calls_per_pass": 32,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "pydantic": "2.13.4",
+    "seed": 42,
+    "repeats": 5,
+    "mode": "offline",
+    "model": null
+  },
+  "gate_plan": {
+    "tickets": 32,
+    "families": 16,
+    "accepted": 20,
+    "fallback": 12,
+    "llm": 32,
+    "projected_call_reduction": 0.625,
+    "accepted_wrong_team": 2,
+    "accepted_missed_urgent": 2,
+    "accepted_false_escalations": 1
+  },
+  "results": {
+    "rules": {
+      "pooled": {
+        "all": {
+          "n": 160,
+          "unique_tickets": 32,
+          "correct": 100,
+          "routing_accuracy": 0.625,
+          "urgent_required": 60,
+          "missed_urgent": 40,
+          "urgent_miss_rate": 0.6666666666666666,
+          "urgent_not_correctly_routed": 40,
+          "false_escalations": 5,
+          "manual": 45,
+          "manual_rate": 0.28125,
+          "review_reasons": {
+            "incomplete": 45
+          },
+          "total_calls": 0,
+          "calls_per_ticket": 0.0,
+          "called_fraction": 0.0,
+          "median_ms": 0.0363695,
+          "p95_ms": 0.077126,
+          "mean_ms": 0.04025271875
+        },
+        "urgent": {
+          "n": 70,
+          "unique_tickets": 14,
+          "correct": 40,
+          "routing_accuracy": 0.5714285714285714,
+          "urgent_required": 60,
+          "missed_urgent": 40,
+          "urgent_miss_rate": 0.6666666666666666,
+          "urgent_not_correctly_routed": 40,
+          "false_escalations": 0,
+          "manual": 25,
+          "manual_rate": 0.35714285714285715,
+          "review_reasons": {
+            "incomplete": 25
+          },
+          "total_calls": 0,
+          "calls_per_ticket": 0.0,
+          "called_fraction": 0.0,
+          "median_ms": 0.035955,
+          "p95_ms": 0.091148,
+          "mean_ms": 0.04100657142857143
+        },
+        "routine": {
+          "n": 90,
+          "unique_tickets": 18,
+          "correct": 60,
+          "routing_accuracy": 0.6666666666666666,
+          "urgent_required": 0,
+          "missed_urgent": 0,
+          "urgent_miss_rate": null,
+          "urgent_not_correctly_routed": 0,
+          "false_escalations": 5,
+          "manual": 20,
+          "manual_rate": 0.2222222222222222,
+          "review_reasons": {
+            "incomplete": 20
+          },
+          "total_calls": 0,
+          "calls_per_ticket": 0.0,
+          "called_fraction": 0.0,
+          "median_ms": 0.036460000000000006,
+          "p95_ms": 0.076425,
+          "mean_ms": 0.03966638888888889
+        }
+      },
+      "by_pass": [
+        {
+          "all": {
+            "n": 32,
+            "unique_tickets": 32,
+            "correct": 20,
+            "routing_accuracy": 0.625,
+            "urgent_required": 12,
+            "missed_urgent": 8,
+            "urgent_miss_rate": 0.6666666666666666,
+            "urgent_not_correctly_routed": 8,
+            "false_escalations": 1,
+            "manual": 9,
+            "manual_rate": 0.28125,
+            "review_reasons": {
+              "incomplete": 9
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.039274,
+            "p95_ms": 0.084617,
+            "mean_ms": 0.043787
+          },
+          "urgent": {
+            "n": 14,
+            "unique_tickets": 14,
+            "correct": 8,
+            "routing_accuracy": 0.5714285714285714,
+            "urgent_required": 12,
+            "missed_urgent": 8,
+            "urgent_miss_rate": 0.6666666666666666,
+            "urgent_not_correctly_routed": 8,
+            "false_escalations": 0,
+            "manual": 5,
+            "manual_rate": 0.35714285714285715,
+            "review_reasons": {
+              "incomplete": 5
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.0377575,
+            "p95_ms": 0.091148,
+            "mean_ms": 0.04185264285714286
+          },
+          "routine": {
+            "n": 18,
+            "unique_tickets": 18,
+            "correct": 12,
+            "routing_accuracy": 0.6666666666666666,
+            "urgent_required": 0,
+            "missed_urgent": 0,
+            "urgent_miss_rate": null,
+            "urgent_not_correctly_routed": 0,
+            "false_escalations": 1,
+            "manual": 4,
+            "manual_rate": 0.2222222222222222,
+            "review_reasons": {
+              "incomplete": 4
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.0441965,
+            "p95_ms": 0.084617,
+            "mean_ms": 0.0452915
+          }
+        },
+        {
+          "all": {
+            "n": 32,
+            "unique_tickets": 32,
+            "correct": 20,
+            "routing_accuracy": 0.625,
+            "urgent_required": 12,
+            "missed_urgent": 8,
+            "urgent_miss_rate": 0.6666666666666666,
+            "urgent_not_correctly_routed": 8,
+            "false_escalations": 1,
+            "manual": 9,
+            "manual_rate": 0.28125,
+            "review_reasons": {
+              "incomplete": 9
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.0360895,
+            "p95_ms": 0.107382,
+            "mean_ms": 0.0408516875
+          },
+          "urgent": {
+            "n": 14,
+            "unique_tickets": 14,
+            "correct": 8,
+            "routing_accuracy": 0.5714285714285714,
+            "urgent_required": 12,
+            "missed_urgent": 8,
+            "urgent_miss_rate": 0.6666666666666666,
+            "urgent_not_correctly_routed": 8,
+            "false_escalations": 0,
+            "manual": 5,
+            "manual_rate": 0.35714285714285715,
+            "review_reasons": {
+              "incomplete": 5
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.0350775,
+            "p95_ms": 0.111188,
+            "mean_ms": 0.04591364285714286
+          },
+          "routine": {
+            "n": 18,
+            "unique_tickets": 18,
+            "correct": 12,
+            "routing_accuracy": 0.6666666666666666,
+            "urgent_required": 0,
+            "missed_urgent": 0,
+            "urgent_miss_rate": null,
+            "urgent_not_correctly_routed": 0,
+            "false_escalations": 1,
+            "manual": 4,
+            "manual_rate": 0.2222222222222222,
+            "review_reasons": {
+              "incomplete": 4
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.036309999999999995,
+            "p95_ms": 0.053671,
+            "mean_ms": 0.03691461111111111
+          }
+        },
+        {
+          "all": {
+            "n": 32,
+            "unique_tickets": 32,
+            "correct": 20,
+            "routing_accuracy": 0.625,
+            "urgent_required": 12,
+            "missed_urgent": 8,
+            "urgent_miss_rate": 0.6666666666666666,
+            "urgent_not_correctly_routed": 8,
+            "false_escalations": 1,
+            "manual": 9,
+            "manual_rate": 0.28125,
+            "review_reasons": {
+              "incomplete": 9
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.0360545,
+            "p95_ms": 0.057837,
+            "mean_ms": 0.03742025
+          },
+          "urgent": {
+            "n": 14,
+            "unique_tickets": 14,
+            "correct": 8,
+            "routing_accuracy": 0.5714285714285714,
+            "urgent_required": 12,
+            "missed_urgent": 8,
+            "urgent_miss_rate": 0.6666666666666666,
+            "urgent_not_correctly_routed": 8,
+            "false_escalations": 0,
+            "manual": 5,
+            "manual_rate": 0.35714285714285715,
+            "review_reasons": {
+              "incomplete": 5
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.033630999999999994,
+            "p95_ms": 0.050546,
+            "mean_ms": 0.03583057142857143
+          },
+          "routine": {
+            "n": 18,
+            "unique_tickets": 18,
+            "correct": 12,
+            "routing_accuracy": 0.6666666666666666,
+            "urgent_required": 0,
+            "missed_urgent": 0,
+            "urgent_miss_rate": null,
+            "urgent_not_correctly_routed": 0,
+            "false_escalations": 1,
+            "manual": 4,
+            "manual_rate": 0.2222222222222222,
+            "review_reasons": {
+              "incomplete": 4
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.037141,
+            "p95_ms": 0.067532,
+            "mean_ms": 0.038656666666666666
+          }
+        },
+        {
+          "all": {
+            "n": 32,
+            "unique_tickets": 32,
+            "correct": 20,
+            "routing_accuracy": 0.625,
+            "urgent_required": 12,
+            "missed_urgent": 8,
+            "urgent_miss_rate": 0.6666666666666666,
+            "urgent_not_correctly_routed": 8,
+            "false_escalations": 1,
+            "manual": 9,
+            "manual_rate": 0.28125,
+            "review_reasons": {
+              "incomplete": 9
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.035849,
+            "p95_ms": 0.078309,
+            "mean_ms": 0.0413393125
+          },
+          "urgent": {
+            "n": 14,
+            "unique_tickets": 14,
+            "correct": 8,
+            "routing_accuracy": 0.5714285714285714,
+            "urgent_required": 12,
+            "missed_urgent": 8,
+            "urgent_miss_rate": 0.6666666666666666,
+            "urgent_not_correctly_routed": 8,
+            "false_escalations": 0,
+            "manual": 5,
+            "manual_rate": 0.35714285714285715,
+            "review_reasons": {
+              "incomplete": 5
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.036951,
+            "p95_ms": 0.091288,
+            "mean_ms": 0.04369735714285714
+          },
+          "routine": {
+            "n": 18,
+            "unique_tickets": 18,
+            "correct": 12,
+            "routing_accuracy": 0.6666666666666666,
+            "urgent_required": 0,
+            "missed_urgent": 0,
+            "urgent_miss_rate": null,
+            "urgent_not_correctly_routed": 0,
+            "false_escalations": 1,
+            "manual": 4,
+            "manual_rate": 0.2222222222222222,
+            "review_reasons": {
+              "incomplete": 4
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.034988000000000005,
+            "p95_ms": 0.078309,
+            "mean_ms": 0.03950527777777778
+          }
+        },
+        {
+          "all": {
+            "n": 32,
+            "unique_tickets": 32,
+            "correct": 20,
+            "routing_accuracy": 0.625,
+            "urgent_required": 12,
+            "missed_urgent": 8,
+            "urgent_miss_rate": 0.6666666666666666,
+            "urgent_not_correctly_routed": 8,
+            "false_escalations": 1,
+            "manual": 9,
+            "manual_rate": 0.28125,
+            "review_reasons": {
+              "incomplete": 9
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.034612000000000004,
+            "p95_ms": 0.067922,
+            "mean_ms": 0.03786534375
+          },
+          "urgent": {
+            "n": 14,
+            "unique_tickets": 14,
+            "correct": 8,
+            "routing_accuracy": 0.5714285714285714,
+            "urgent_required": 12,
+            "missed_urgent": 8,
+            "urgent_miss_rate": 0.6666666666666666,
+            "urgent_not_correctly_routed": 8,
+            "false_escalations": 0,
+            "manual": 5,
+            "manual_rate": 0.35714285714285715,
+            "review_reasons": {
+              "incomplete": 5
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.034612500000000004,
+            "p95_ms": 0.067922,
+            "mean_ms": 0.03773864285714286
+          },
+          "routine": {
+            "n": 18,
+            "unique_tickets": 18,
+            "correct": 12,
+            "routing_accuracy": 0.6666666666666666,
+            "urgent_required": 0,
+            "missed_urgent": 0,
+            "urgent_miss_rate": null,
+            "urgent_not_correctly_routed": 0,
+            "false_escalations": 1,
+            "manual": 4,
+            "manual_rate": 0.2222222222222222,
+            "review_reasons": {
+              "incomplete": 4
+            },
+            "total_calls": 0,
+            "calls_per_ticket": 0.0,
+            "called_fraction": 0.0,
+            "median_ms": 0.034612000000000004,
+            "p95_ms": 0.084808,
+            "mean_ms": 0.03796388888888889
+          }
+        }
+      ]
+    }
+  },
+  "differences": {}
+}

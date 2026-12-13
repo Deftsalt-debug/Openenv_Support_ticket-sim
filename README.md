@@ -15,6 +15,26 @@ An OpenEnv-compatible reinforcement learning environment that simulates **real-w
 
 ---
 
+## Triage benchmark
+
+[Implementation](baseline/benchmark/) · [Method and reproduction guide](TRIAGE_BENCHMARK.md) · [Offline results](pilot-v1/report.md)
+
+The benchmark compares rules, an always-call LLM and a hybrid on 32 synthetic tickets from 16 held-out scenario families. It measures team accuracy, missed urgent escalations, manual review, model requests and latency.
+
+**Offline pilot.** Rules routed 20 of 32 tickets correctly and missed 8 of 12 required urgent escalations. The hybrid would call the model on 12 tickets. Its 20 local decisions already miss two urgent escalations. Full hybrid and LLM measurements are pending.
+
+Run the credential-free pilot from the repository root with Python 3.12 in a virtual environment.
+
+```bash
+python -m pip install -r baseline/benchmark/requirements.txt
+python -m pytest -q
+python -m baseline.benchmark.runner --out results-offline --seed 42 --repeats 5
+```
+
+The runner writes a Markdown report, a JSON summary and individual decisions into a new directory. Live inference requires an explicit flag, a request budget and credentials.
+
+---
+
 ## Motivation
 
 Customer support triage is one of the most common, high-volume knowledge work tasks in the world. Every company with a support queue needs agents (human or AI) that can:
@@ -26,7 +46,7 @@ Customer support triage is one of the most common, high-volume knowledge work ta
 5. **Respond appropriately** — Draft a message that matches tone and provides next steps.
 6. **Decide disposition** — Respond directly, escalate, or auto-resolve?
 
-This environment provides a structured, graded simulation of this workflow with 16 realistic ticket templates spanning P0 production outages to P3 documentation typos, complete with deterministic ground-truth labels for fully programmatic evaluation.
+This environment provides a structured, graded simulation of this workflow with 15 realistic ticket templates spanning P0 production outages to P3 documentation typos, complete with deterministic ground-truth labels for fully programmatic evaluation.
 
 ---
 
@@ -40,7 +60,7 @@ This environment provides a structured, graded simulation of this workflow with 
 | **State Type**        | `TriageState` (Pydantic model)           |
 | **Reward Range**      | `[0.0, 1.0]` per step                   |
 | **Tasks**             | 3 (easy → medium → hard)                |
-| **Ticket Templates**  | 16 realistic scenarios                   |
+| **Ticket Templates**  | 15 realistic scenarios                   |
 | **Grading**           | Fully programmatic, deterministic        |
 | **Deployment**        | Docker + Hugging Face Spaces             |
 
@@ -153,8 +173,8 @@ Rewards are computed **per-step** (not just end-of-episode), providing continuou
 
 ```bash
 # Clone the repository
-git clone <repo-url>
-cd support_triage_env
+git clone https://github.com/Deftsalt-debug/Openenv_Support_ticket-sim.git
+cd Openenv_Support_ticket-sim
 
 # Install dependencies
 pip install -e ".[all]"
@@ -209,13 +229,14 @@ OPENAI_API_KEY=sk-... python baseline/inference.py --mode local --model gpt-4o-m
 ### Run Tests
 
 ```bash
-cd support_triage_env
-pytest tests/ -v
+python -m pytest tests/ -v
 ```
 
 ---
 
-## Baseline Scores
+## Simulator baseline scores
+
+These historical task scores use the simulator reward. The held-out benchmark above scores team routing and escalation separately.
 
 Scores below are from `gpt-4o-mini` with `temperature=0.0` and `seed=42`:
 
@@ -242,7 +263,7 @@ support_triage_env/
 ├── client.py                  # HTTP + local client implementation
 ├── data/
 │   ├── __init__.py
-│   └── tickets.py             # 16 realistic ticket templates + generator
+│   └── tickets.py             # 15 realistic ticket templates + generator
 ├── tasks/
 │   ├── __init__.py
 │   ├── task_definitions.py    # 3 task specs (easy → medium → hard)
@@ -255,9 +276,13 @@ support_triage_env/
 │   └── Dockerfile             # Server-specific Dockerfile
 ├── baseline/
 │   ├── __init__.py
+│   ├── benchmark/             # Policies, cases, runner and reporting
 │   └── inference.py           # OpenAI API baseline agent
+├── TRIAGE_BENCHMARK.md       # Protocol and reproduction guide
+├── pilot-v1/                 # Offline results and raw decisions
 └── tests/
-    └── test_environment.py    # Comprehensive test suite
+    ├── test_triage_benchmark.py
+    └── test_environment.py
 ```
 
 ---

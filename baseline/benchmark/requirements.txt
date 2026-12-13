@@ -1,0 +1,8 @@
+# Pilot and repository tests, Python 3.12. No server startup required.
+pydantic==2.13.4
+requests==2.34.2
+pytest==9.2.0
+fastapi==0.141.1
+starlette==1.6.0
+httpx[socks]==0.28.1
+openai==2.54.0
