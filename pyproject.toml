@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+requires = ["setuptools>=77.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "support-triage-env"
 version = "1.0.0"
 description = "OpenEnv-compatible customer support ticket triage environment for AI agent training"
 readme = "README.md"
-license = {text = "BSD-3-Clause"}
+license = "BSD-3-Clause"
 requires-python = ">=3.10"
 keywords = ["openenv", "reinforcement-learning", "ai-agents", "customer-support", "triage"]
 
