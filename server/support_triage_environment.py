@@ -48,6 +48,9 @@ class SupportTriageEnvironment:
 
     def __init__(self) -> None:
         """Initialize with empty state. Call reset() before step()."""
+        self._clear()
+
+    def _clear(self) -> None:
         self._episode_id: str = ""
         self._task: TaskDefinition | None = None
         self._ticket_queue: list[LabeledTicket] = []
@@ -270,4 +273,4 @@ class SupportTriageEnvironment:
 
     def close(self) -> None:
         """Release the queue and history. Another reset is safe."""
-        self.__init__()
+        self._clear()

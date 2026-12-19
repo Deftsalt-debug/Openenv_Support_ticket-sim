@@ -27,24 +27,18 @@ import json
 import os
 import sys
 import time
-from typing import Any, Dict, Optional
+from typing import Any
 
 # Add parent to path for imports
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if __package__ in (None, ""):
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from models import (
-    Category,
-    Priority,
-    ReviewDecision,
-    Sentiment,
-    Team,
-    TriageAction,
-    TriageObservation,
-)
+from baseline.parsing import dict_to_action, parse_llm_response
 from client import SupportTriageClient
+from models import TriageObservation
 
 
-def get_openai_client():
+def get_openai_client() -> Any:
     """Initialize OpenAI client from environment variables."""
     try:
         from openai import OpenAI
@@ -58,7 +52,7 @@ def get_openai_client():
         sys.exit(1)
 
     base_url = os.environ.get("OPENAI_BASE_URL", None)
-    return OpenAI(api_key=api_key, base_url=base_url)
+    return OpenAI(api_key=api_key, base_url=base_url, timeout=30)
 
 
 def build_system_prompt(task_instructions: str) -> str:
@@ -113,74 +107,6 @@ Respond with ONLY a JSON object containing your triage action.
 Tickets remaining: {obs.tickets_remaining}"""
 
 
-def parse_llm_response(response_text: str) -> Dict[str, Any]:
-    """Parse the LLM response into a dict, handling common format issues."""
-    text = response_text.strip()
-
-    # Strip markdown code fences if present
-    if text.startswith("```"):
-        lines = text.split("\n")
-        # Remove first and last lines if they are code fences
-        if lines[0].startswith("```"):
-            lines = lines[1:]
-        if lines and lines[-1].strip() == "```":
-            lines = lines[:-1]
-        text = "\n".join(lines).strip()
-
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        # Try to find JSON in the response
-        import re
-        json_match = re.search(r'\{[^{}]*\}', text, re.DOTALL)
-        if json_match:
-            try:
-                return json.loads(json_match.group())
-            except json.JSONDecodeError:
-                pass
-
-    # Return empty dict as fallback
-    print(f"  WARNING: Could not parse LLM response: {text[:100]}...")
-    return {}
-
-
-def dict_to_action(data: Dict[str, Any]) -> TriageAction:
-    """Convert a parsed dict to a TriageAction, handling enum conversion."""
-    clean = {}
-    for key, value in data.items():
-        if value is None:
-            continue
-        if key == "priority" and isinstance(value, str):
-            try:
-                clean[key] = Priority(value)
-            except ValueError:
-                pass
-        elif key == "category" and isinstance(value, str):
-            try:
-                clean[key] = Category(value)
-            except ValueError:
-                pass
-        elif key == "sentiment" and isinstance(value, str):
-            try:
-                clean[key] = Sentiment(value)
-            except ValueError:
-                pass
-        elif key == "assigned_team" and isinstance(value, str):
-            try:
-                clean[key] = Team(value)
-            except ValueError:
-                pass
-        elif key == "decision" and isinstance(value, str):
-            try:
-                clean[key] = ReviewDecision(value)
-            except ValueError:
-                pass
-        elif key in ("draft_response", "escalation_reason"):
-            clean[key] = str(value)
-
-    return TriageAction(**clean)
-
-
 def run_episode(
     client: SupportTriageClient,
     openai_client: Any,
@@ -188,7 +114,7 @@ def run_episode(
     seed: int = 42,
     model: str = "gpt-4o-mini",
     verbose: bool = True,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Run a single episode (one task, all tickets).
 
@@ -196,9 +122,9 @@ def run_episode(
         Dict with episode results including final score.
     """
     if verbose:
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print(f"  TASK: {task_id} | Model: {model} | Seed: {seed}")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
 
     # Reset
     obs = client.reset(task_id=task_id, seed=seed)
@@ -230,7 +156,7 @@ def run_episode(
             )
             response_text = completion.choices[0].message.content or ""
         except Exception as e:
-            print(f"  ERROR calling LLM: {e}")
+            print(f"  Provider error: {type(e).__name__}", file=sys.stderr)
             response_text = "{}"
 
         # Parse and create action
@@ -251,12 +177,10 @@ def run_episode(
                 print(f"  Feedback: {obs.step_feedback[:100]}")
 
     elapsed = time.time() - start_time
-    episode_score = (
-        sum(step_rewards) / len(step_rewards) if step_rewards else 0.0
-    )
+    episode_score = sum(step_rewards) / len(step_rewards) if step_rewards else 0.0
 
     if verbose:
-        print(f"\n  {'─'*50}")
+        print(f"\n  {'─' * 50}")
         print(f"  Episode Score: {episode_score:.2%}")
         print(f"  Steps: {step_count} | Time: {elapsed:.1f}s")
         print(f"  Step Rewards: {[f'{r:.3f}' for r in step_rewards]}")
@@ -272,32 +196,41 @@ def run_episode(
     }
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(
         description="Baseline inference for Support Triage Environment"
     )
     parser.add_argument(
-        "--mode", choices=["local", "remote"], default="local",
+        "--mode",
+        choices=["local", "remote"],
+        default="local",
         help="Run locally (in-process) or connect to a server.",
     )
     parser.add_argument(
-        "--base-url", default="http://localhost:8000",
+        "--base-url",
+        default="http://localhost:8000",
         help="Server URL for remote mode.",
     )
     parser.add_argument(
-        "--model", default="gpt-4o-mini",
+        "--model",
+        default="gpt-4o-mini",
         help="OpenAI model to use.",
     )
     parser.add_argument(
-        "--seed", type=int, default=42,
+        "--seed",
+        type=int,
+        default=42,
         help="Random seed for reproducibility.",
     )
     parser.add_argument(
-        "--tasks", nargs="+", default=["task_1", "task_2", "task_3"],
+        "--tasks",
+        nargs="+",
+        default=["task_1", "task_2", "task_3"],
         help="Tasks to run.",
     )
     parser.add_argument(
-        "--quiet", action="store_true",
+        "--quiet",
+        action="store_true",
         help="Minimal output.",
     )
     args = parser.parse_args()
@@ -321,48 +254,50 @@ def main():
 
     # Run all tasks
     results = []
-    for task_id in args.tasks:
-        result = run_episode(
-            client=client,
-            openai_client=openai_client,
-            task_id=task_id,
-            seed=args.seed,
-            model=args.model,
-            verbose=not args.quiet,
-        )
-        results.append(result)
+    with client, openai_client:
+        for task_id in args.tasks:
+            result = run_episode(
+                client=client,
+                openai_client=openai_client,
+                task_id=task_id,
+                seed=args.seed,
+                model=args.model,
+                verbose=not args.quiet,
+            )
+            results.append(result)
 
     # Summary
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print("  BASELINE RESULTS SUMMARY")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
     for r in results:
-        print(f"  {r['task_id']:8s} → Score: {r['episode_score']:.2%}  "
-              f"({r['step_count']} steps, {r['elapsed_seconds']:.1f}s)")
+        print(
+            f"  {r['task_id']:8s} → Score: {r['episode_score']:.2%}  "
+            f"({r['step_count']} steps, {r['elapsed_seconds']:.1f}s)"
+        )
 
-    overall = (
-        sum(r["episode_score"] for r in results) / len(results)
-        if results else 0.0
-    )
-    print(f"  {'─'*50}")
+    overall = sum(r["episode_score"] for r in results) / len(results) if results else 0.0
+    print(f"  {'─' * 50}")
     print(f"  Overall:  {overall:.2%}")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
 
     # Save results
     output_path = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)),
+        os.getcwd(),
         "baseline_results.json",
     )
     with open(output_path, "w") as f:
         json.dump(
-            {"model": args.model, "seed": args.seed, "results": results,
-             "overall_score": round(overall, 4)},
-            f, indent=2,
+            {
+                "model": args.model,
+                "seed": args.seed,
+                "results": results,
+                "overall_score": round(overall, 4),
+            },
+            f,
+            indent=2,
         )
     print(f"\n  Results saved to: {output_path}")
-
-    client.close()
-    return results
 
 
 if __name__ == "__main__":

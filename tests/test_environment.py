@@ -14,47 +14,39 @@ Tests cover:
   - API endpoint behavior (HTTP contract)
 """
 
-import json
-import os
-import sys
-
 import pytest
 
-# Add parent to path
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
+from client import SupportTriageClient
+from data.tickets import GroundTruth, generate_ticket_pool
 from models import (
     Category,
     Priority,
     ReviewDecision,
     Sentiment,
     Team,
+    TicketData,
     TriageAction,
     TriageObservation,
     TriageState,
-    StepResult,
-    TicketData,
 )
-from data.tickets import generate_ticket_pool, GroundTruth, LabeledTicket
-from tasks.task_definitions import TASK_1, TASK_2, TASK_3, get_task, TASK_REGISTRY
+from server.support_triage_environment import SupportTriageEnvironment
 from tasks.graders import (
-    grade_action,
     compute_episode_score,
-    score_priority,
+    grade_action,
     score_category,
-    score_sentiment,
-    score_team,
     score_decision,
     score_draft_response,
     score_escalation_reason,
+    score_priority,
+    score_sentiment,
+    score_team,
 )
-from server.support_triage_environment import SupportTriageEnvironment
-from client import SupportTriageClient
-
+from tasks.task_definitions import TASK_1, TASK_2, TASK_3, TASK_REGISTRY, get_task
 
 # ═════════════════════════════════════════════════════════════════════════════
 # Model Tests
 # ═════════════════════════════════════════════════════════════════════════════
+
 
 class TestModels:
     """Test Pydantic model validation and serialization."""
@@ -85,7 +77,7 @@ class TestModels:
     def test_triage_action_from_json(self):
         """Deserialize action from JSON (simulates wire format)."""
         raw = {"priority": "P2_MEDIUM", "category": "BILLING"}
-        action = TriageAction(**raw)
+        action = TriageAction.model_validate(raw)
         assert action.priority == Priority.P2_MEDIUM
         assert action.category == Category.BILLING
 
@@ -110,6 +102,7 @@ class TestModels:
         d = obs.model_dump()
         obs2 = TriageObservation(**d)
         assert obs2.reward == 0.75
+        assert obs2.ticket is not None
         assert obs2.ticket.ticket_id == "TKT-001"
 
     def test_state_serialization(self):
@@ -133,6 +126,7 @@ class TestModels:
 # Data Generation Tests
 # ═════════════════════════════════════════════════════════════════════════════
 
+
 class TestDataGeneration:
     """Test synthetic ticket generation."""
 
@@ -141,7 +135,7 @@ class TestDataGeneration:
         pool1 = generate_ticket_pool("task_1", seed=42)
         pool2 = generate_ticket_pool("task_1", seed=42)
         assert len(pool1) == len(pool2)
-        for t1, t2 in zip(pool1, pool2):
+        for t1, t2 in zip(pool1, pool2, strict=True):
             assert t1.ticket.ticket_id == t2.ticket.ticket_id
             assert t1.ticket.subject == t2.ticket.subject
 
@@ -190,6 +184,7 @@ class TestDataGeneration:
 # ═════════════════════════════════════════════════════════════════════════════
 # Grader Tests
 # ═════════════════════════════════════════════════════════════════════════════
+
 
 class TestGraders:
     """Test scoring functions for correctness and properties."""
@@ -254,8 +249,10 @@ class TestGraders:
     # Draft response scoring
     def test_response_empty(self):
         gt = GroundTruth(
-            priority=Priority.P1_HIGH, category=Category.TECHNICAL,
-            sentiment=Sentiment.ANGRY, assigned_team=Team.ENGINEERING,
+            priority=Priority.P1_HIGH,
+            category=Category.TECHNICAL,
+            sentiment=Sentiment.ANGRY,
+            assigned_team=Team.ENGINEERING,
             decision=ReviewDecision.ESCALATE,
             required_response_elements=["acknowledge_urgency"],
         )
@@ -264,8 +261,10 @@ class TestGraders:
 
     def test_response_good_quality(self):
         gt = GroundTruth(
-            priority=Priority.P1_HIGH, category=Category.TECHNICAL,
-            sentiment=Sentiment.ANGRY, assigned_team=Team.ENGINEERING,
+            priority=Priority.P1_HIGH,
+            category=Category.TECHNICAL,
+            sentiment=Sentiment.ANGRY,
+            assigned_team=Team.ENGINEERING,
             decision=ReviewDecision.ESCALATE,
             required_response_elements=["acknowledge_urgency", "escalation_confirmation"],
         )
@@ -279,28 +278,38 @@ class TestGraders:
     # Escalation reason scoring
     def test_escalation_not_required(self):
         gt = GroundTruth(
-            priority=Priority.P3_LOW, category=Category.GENERAL,
-            sentiment=Sentiment.NEUTRAL, assigned_team=Team.TIER1_SUPPORT,
-            decision=ReviewDecision.RESPOND, escalation_required=False,
+            priority=Priority.P3_LOW,
+            category=Category.GENERAL,
+            sentiment=Sentiment.NEUTRAL,
+            assigned_team=Team.TIER1_SUPPORT,
+            decision=ReviewDecision.RESPOND,
+            escalation_required=False,
         )
         assert score_escalation_reason(None, gt) == 1.0
 
     def test_escalation_required_missing(self):
         gt = GroundTruth(
-            priority=Priority.P0_CRITICAL, category=Category.TECHNICAL,
-            sentiment=Sentiment.ANGRY, assigned_team=Team.ENGINEERING,
-            decision=ReviewDecision.ESCALATE, escalation_required=True,
+            priority=Priority.P0_CRITICAL,
+            category=Category.TECHNICAL,
+            sentiment=Sentiment.ANGRY,
+            assigned_team=Team.ENGINEERING,
+            decision=ReviewDecision.ESCALATE,
+            escalation_required=True,
         )
         assert score_escalation_reason(None, gt) == 0.0
 
     def test_escalation_required_provided(self):
         gt = GroundTruth(
-            priority=Priority.P0_CRITICAL, category=Category.TECHNICAL,
-            sentiment=Sentiment.ANGRY, assigned_team=Team.ENGINEERING,
-            decision=ReviewDecision.ESCALATE, escalation_required=True,
+            priority=Priority.P0_CRITICAL,
+            category=Category.TECHNICAL,
+            sentiment=Sentiment.ANGRY,
+            assigned_team=Team.ENGINEERING,
+            decision=ReviewDecision.ESCALATE,
+            escalation_required=True,
         )
         score = score_escalation_reason(
-            "Production is down affecting all customers with revenue loss", gt,
+            "Production is down affecting all customers with revenue loss",
+            gt,
         )
         assert score == 1.0
 
@@ -316,8 +325,10 @@ class TestGraders:
     def test_grade_action_empty_scores_zero(self):
         """Empty action should score 0.0."""
         gt = GroundTruth(
-            priority=Priority.P1_HIGH, category=Category.TECHNICAL,
-            sentiment=Sentiment.ANGRY, assigned_team=Team.ENGINEERING,
+            priority=Priority.P1_HIGH,
+            category=Category.TECHNICAL,
+            sentiment=Sentiment.ANGRY,
+            assigned_team=Team.ENGINEERING,
             decision=ReviewDecision.ESCALATE,
         )
         action = TriageAction()
@@ -328,8 +339,10 @@ class TestGraders:
     def test_graders_not_constant(self):
         """Graders produce different scores for different inputs."""
         gt = GroundTruth(
-            priority=Priority.P0_CRITICAL, category=Category.SECURITY,
-            sentiment=Sentiment.ANGRY, assigned_team=Team.SECURITY_TEAM,
+            priority=Priority.P0_CRITICAL,
+            category=Category.SECURITY,
+            sentiment=Sentiment.ANGRY,
+            assigned_team=Team.SECURITY_TEAM,
             decision=ReviewDecision.ESCALATE,
         )
         good = TriageAction(priority=Priority.P0_CRITICAL)
@@ -348,6 +361,7 @@ class TestGraders:
 # ═════════════════════════════════════════════════════════════════════════════
 # Environment Tests
 # ═════════════════════════════════════════════════════════════════════════════
+
 
 class TestEnvironment:
     """Test the core environment lifecycle."""
@@ -392,6 +406,7 @@ class TestEnvironment:
             while not obs.done:
                 action = TriageAction(priority=Priority.P1_HIGH)
                 obs = self.env.step(action)
+                assert obs.reward is not None
                 assert 0.0 <= obs.reward <= 1.0
 
     def test_state_tracking(self):
@@ -444,7 +459,7 @@ class TestEnvironment:
         # Instead, just check that a correct priority gets 1.0
         # by using the ticket from the observation
         rewards = []
-        for i, lt in enumerate(pool):
+        for lt in pool:
             action = TriageAction(priority=lt.ground_truth.priority)
             obs = self.env.step(action)
             rewards.append(obs.reward)
@@ -492,6 +507,7 @@ class TestEnvironment:
 # Client Tests (local mode)
 # ═════════════════════════════════════════════════════════════════════════════
 
+
 class TestClient:
     """Test the client in local mode."""
 
@@ -519,6 +535,7 @@ class TestClient:
 # Task Definition Tests
 # ═════════════════════════════════════════════════════════════════════════════
 
+
 class TestTaskDefinitions:
     """Test task definitions are complete and consistent."""
 
@@ -538,6 +555,7 @@ class TestTaskDefinitions:
 
     def test_difficulty_progression(self):
         from models import TaskDifficulty
+
         assert TASK_1.difficulty == TaskDifficulty.EASY
         assert TASK_2.difficulty == TaskDifficulty.MEDIUM
         assert TASK_3.difficulty == TaskDifficulty.HARD

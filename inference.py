@@ -7,7 +7,7 @@ MANDATORY
     API_BASE_URL   The API endpoint for the LLM.
     MODEL_NAME     The model identifier to use for inference.
     HF_TOKEN       Your Hugging Face / API key.
-    LOCAL_IMAGE_NAME (optional) The name of the local Docker image.
+
 
 STDOUT FORMAT
     [START] task=<task_name> env=<benchmark> model=<model_name>
@@ -19,61 +19,25 @@ from __future__ import annotations
 
 import json
 import os
-import re
-import sys
 import textwrap
-from typing import Any, Dict, List, Optional
+from typing import Any
 
-# Ensure repo root is on path
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-from openai import OpenAI
-
-from models import (
-    Category,
-    Priority,
-    ReviewDecision,
-    Sentiment,
-    Team,
-    TriageAction,
-    TriageObservation,
-)
+from baseline.parsing import dict_to_action, parse_llm_response
 from client import SupportTriageClient
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Configuration from environment variables
-# ─────────────────────────────────────────────────────────────────────────────
+from models import TriageObservation
 
 API_BASE_URL = os.getenv("API_BASE_URL") or "https://router.huggingface.co/v1"
 MODEL_NAME = os.getenv("MODEL_NAME") or "Qwen/Qwen2.5-72B-Instruct"
-HF_TOKEN = os.getenv("HF_TOKEN")
-LOCAL_IMAGE_NAME = os.getenv("LOCAL_IMAGE_NAME")
-
-API_KEY = os.getenv("HF_TOKEN") or os.getenv("API_KEY")
-
 BENCHMARK = "support_triage_env"
 MAX_TOKENS = 500
 TEMPERATURE = 0.0
 
-# ─────────────────────────────────────────────────────────────────────────────
-# OpenAI client
-# ─────────────────────────────────────────────────────────────────────────────
-
-client = OpenAI(
-    base_url=API_BASE_URL,
-    api_key=API_KEY or "dummy-key",
-)
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Structured logging helpers (exact format from sample)
-# ─────────────────────────────────────────────────────────────────────────────
 
 def log_start(task: str, env: str, model: str) -> None:
     print(f"[START] task={task} env={env} model={model}", flush=True)
 
 
-def log_step(step: int, action: str, reward: float, done: bool, error: Optional[str]) -> None:
+def log_step(step: int, action: str, reward: float, done: bool, error: str | None) -> None:
     error_val = error if error else "null"
     done_val = str(done).lower()
     print(
@@ -82,7 +46,7 @@ def log_step(step: int, action: str, reward: float, done: bool, error: Optional[
     )
 
 
-def log_end(success: bool, steps: int, score: float, rewards: List[float]) -> None:
+def log_end(success: bool, steps: int, score: float, rewards: list[float]) -> None:
     rewards_str = ",".join(f"{r:.2f}" for r in rewards)
     print(
         f"[END] success={str(success).lower()} steps={steps} score={score:.3f} rewards={rewards_str}",
@@ -140,61 +104,26 @@ Respond with ONLY a JSON object."""
 # Response parsing
 # ─────────────────────────────────────────────────────────────────────────────
 
-def parse_llm_response(response_text: str) -> Dict[str, Any]:
-    text = response_text.strip()
-    if text.startswith("```"):
-        lines = text.split("\n")
-        if lines[0].startswith("```"):
-            lines = lines[1:]
-        if lines and lines[-1].strip() == "```":
-            lines = lines[:-1]
-        text = "\n".join(lines).strip()
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        match = re.search(r'\{.*\}', text, re.DOTALL)
-        if match:
-            try:
-                return json.loads(match.group())
-            except json.JSONDecodeError:
-                pass
-    return {}
+
+def main() -> None:
+    from openai import OpenAI
+
+    key = os.getenv("HF_TOKEN") or os.getenv("API_KEY")
+    if not key:
+        raise SystemExit("Set HF_TOKEN or API_KEY before starting inference.")
+    with (
+        OpenAI(base_url=API_BASE_URL, api_key=key, timeout=30) as client,
+        SupportTriageClient.local() as env_client,
+    ):
+        run(client, env_client)
 
 
-def dict_to_action(data: Dict[str, Any]) -> TriageAction:
-    clean = {}
-    enum_map = {
-        "priority": Priority,
-        "category": Category,
-        "sentiment": Sentiment,
-        "assigned_team": Team,
-        "decision": ReviewDecision,
-    }
-    for key, value in data.items():
-        if value is None:
-            continue
-        if key in enum_map and isinstance(value, str):
-            try:
-                clean[key] = enum_map[key](value)
-            except ValueError:
-                pass
-        elif key in ("draft_response", "escalation_reason"):
-            clean[key] = str(value)
-    return TriageAction(**clean)
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Main
-# ─────────────────────────────────────────────────────────────────────────────
-
-def main():
-    env_client = SupportTriageClient.local()
-
+def run(client: Any, env_client: SupportTriageClient) -> None:
     tasks = ["task_1", "task_2", "task_3"]
     seed = 42
 
     for task_id in tasks:
-        rewards: List[float] = []
+        rewards: list[float] = []
         steps_taken = 0
         score = 0.0
         success = False
@@ -224,7 +153,7 @@ def main():
                     )
                     response_text = (completion.choices[0].message.content or "").strip()
                 except Exception as exc:
-                    error_msg = str(exc)
+                    error_msg = type(exc).__name__
                     response_text = "{}"
 
                 # Parse and step
@@ -262,8 +191,6 @@ def main():
                 score=score,
                 rewards=rewards,
             )
-
-    env_client.close()
 
 
 if __name__ == "__main__":

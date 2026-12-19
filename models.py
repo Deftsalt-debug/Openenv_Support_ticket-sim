@@ -103,38 +103,38 @@ class TriageAction(BaseModel):
 
     # Task 1: Priority classification
     priority: Priority | None = Field(
-        None,
+        default=None,
         description="Assigned priority level (P0–P3). Required for all tasks.",
     )
 
     # Task 2: Multi-label triage
     category: Category | None = Field(
-        None,
+        default=None,
         description="Ticket category. Required for Task 2+.",
     )
     sentiment: Sentiment | None = Field(
-        None,
+        default=None,
         description="Customer sentiment. Required for Task 2+.",
     )
     assigned_team: Team | None = Field(
-        None,
+        default=None,
         description="Team to route the ticket to. Required for Task 2+.",
     )
 
     # Task 3: Full triage with response
     draft_response: str | None = Field(
-        None,
+        default=None,
         max_length=4096,
         description=("Draft response to the customer (50–300 chars). Required for Task 3."),
     )
     decision: ReviewDecision | None = Field(
-        None,
+        default=None,
         description=(
             "Final triage decision: RESPOND, ESCALATE, or AUTO_RESOLVE. Required for Task 3."
         ),
     )
     escalation_reason: str | None = Field(
-        None,
+        default=None,
         max_length=4096,
         description=("Reason for escalation (required when decision=ESCALATE)."),
     )
@@ -155,9 +155,13 @@ class TicketData(BaseModel):
     customer_tier: str = Field(..., description="Customer tier: free, pro, enterprise.")
     timestamp: str = Field(..., description="ISO-8601 timestamp of ticket creation.")
     channel: str = Field(..., description="Channel: email, chat, phone, web_form.")
-    previous_tickets: int = Field(0, description="Number of previous tickets from this customer.")
-    account_age_days: int = Field(0, description="Customer account age in days.")
-    has_attachments: bool = Field(False, description="Whether the ticket includes attachments.")
+    previous_tickets: int = Field(
+        default=0, description="Number of previous tickets from this customer."
+    )
+    account_age_days: int = Field(default=0, description="Customer account age in days.")
+    has_attachments: bool = Field(
+        default=False, description="Whether the ticket includes attachments."
+    )
 
 
 class TriageObservation(BaseModel):
@@ -173,9 +177,9 @@ class TriageObservation(BaseModel):
     """
 
     # OpenEnv base fields
-    done: bool = Field(False, description="Whether the episode has ended.")
+    done: bool = Field(default=False, description="Whether the episode has ended.")
     reward: float | None = Field(
-        None,
+        default=None,
         description="Reward for the last action (0.0–1.0 per step).",
     )
     metadata: dict[str, Any] = Field(
@@ -185,27 +189,27 @@ class TriageObservation(BaseModel):
 
     # Environment-specific fields
     ticket: TicketData | None = Field(
-        None,
+        default=None,
         description="Current ticket to triage (None when done=True).",
     )
     task_id: str = Field(
-        "",
+        default="",
         description="Active task identifier (task_1, task_2, task_3).",
     )
     task_instructions: str = Field(
-        "",
+        default="",
         description="Human-readable instructions for the current task.",
     )
     tickets_remaining: int = Field(
-        0,
+        default=0,
         description="Number of tickets left in this episode.",
     )
     step_feedback: str | None = Field(
-        None,
+        default=None,
         description="Natural-language feedback on the agent's last action.",
     )
     cumulative_reward: float = Field(
-        0.0,
+        default=0.0,
         description="Total reward accumulated so far in this episode.",
     )
 
@@ -225,14 +229,14 @@ class TriageState(BaseModel):
 
     episode_id: str = Field(..., description="Unique episode identifier.")
     task_id: str = Field(..., description="Active task identifier.")
-    step_count: int = Field(0, description="Steps taken so far.")
-    total_tickets: int = Field(0, description="Total tickets in episode.")
-    tickets_completed: int = Field(0, description="Tickets processed so far.")
-    cumulative_reward: float = Field(0.0, description="Accumulated reward.")
+    step_count: int = Field(default=0, description="Steps taken so far.")
+    total_tickets: int = Field(default=0, description="Total tickets in episode.")
+    tickets_completed: int = Field(default=0, description="Tickets processed so far.")
+    cumulative_reward: float = Field(default=0.0, description="Accumulated reward.")
     max_possible_reward: float = Field(
-        0.0, description="Maximum achievable reward for this episode."
+        default=0.0, description="Maximum achievable reward for this episode."
     )
-    done: bool = Field(False, description="Whether the episode has ended.")
+    done: bool = Field(default=False, description="Whether the episode has ended.")
     action_history: list[dict[str, Any]] = Field(
         default_factory=list,
         description="Log of (action, reward, feedback) tuples.",
@@ -241,7 +245,7 @@ class TriageState(BaseModel):
         default_factory=lambda: datetime.now(timezone.utc).isoformat(),
         description="Episode start time (ISO-8601).",
     )
-    elapsed_steps: int = Field(0, description="Alias for step_count.")
+    elapsed_steps: int = Field(default=0, description="Alias for step_count.")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
