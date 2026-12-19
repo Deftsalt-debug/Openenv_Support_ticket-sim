@@ -14,8 +14,7 @@ Each task specifies:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import List
+from dataclasses import dataclass
 
 from models import TaskDifficulty
 
@@ -29,7 +28,7 @@ class TaskDefinition:
     difficulty: TaskDifficulty
     description: str
     instructions: str
-    evaluated_fields: List[str]
+    evaluated_fields: list[str]
     num_tickets: int
     max_steps_per_ticket: int = 1  # Single action per ticket
 
@@ -130,7 +129,7 @@ TASK_3 = TaskDefinition(
         "2. CATEGORY: BILLING / TECHNICAL / ACCOUNT / FEATURE_REQUEST / "
         "BUG_REPORT / SECURITY / ONBOARDING / GENERAL\n"
         "3. SENTIMENT: ANGRY / FRUSTRATED / NEUTRAL / SATISFIED\n"
-        "4. ASSIGNED_TEAM: (see routing guide from Task 2)\n"
+        "4. ASSIGNED_TEAM: BILLING_OPS / ENGINEERING / ACCOUNT_MGMT / PRODUCT / SECURITY_TEAM / CUSTOMER_SUCCESS / TIER1_SUPPORT\n"
         "5. DECISION:\n"
         "   RESPOND — Ticket can be handled at current support tier\n"
         "   ESCALATE — Requires manager/engineering/security intervention\n"
@@ -152,8 +151,13 @@ TASK_3 = TaskDefinition(
         "Set ALL fields in your action.\n"
     ),
     evaluated_fields=[
-        "priority", "category", "sentiment", "assigned_team",
-        "decision", "draft_response", "escalation_reason",
+        "priority",
+        "category",
+        "sentiment",
+        "assigned_team",
+        "decision",
+        "draft_response",
+        "escalation_reason",
     ],
     num_tickets=10,
 )
@@ -173,8 +177,5 @@ TASK_REGISTRY = {
 def get_task(task_id: str) -> TaskDefinition:
     """Look up a task by ID. Raises KeyError if not found."""
     if task_id not in TASK_REGISTRY:
-        raise KeyError(
-            f"Unknown task '{task_id}'. "
-            f"Available: {list(TASK_REGISTRY.keys())}"
-        )
+        raise KeyError(f"Unknown task '{task_id}'. Available: {list(TASK_REGISTRY.keys())}")
     return TASK_REGISTRY[task_id]

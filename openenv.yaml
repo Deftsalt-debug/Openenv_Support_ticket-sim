@@ -7,7 +7,7 @@ description: >
   Customer support ticket triage environment for training AI agents.
   Agents classify priority, categorize issues, detect sentiment, route
   to teams, draft responses, and make escalation decisions across 3
-  difficulty levels with 16 realistic ticket scenarios.
+  difficulty levels with 15 synthetic ticket scenarios.
 
 author: "OpenEnv Community"
 license: "BSD-3-Clause"
@@ -49,7 +49,7 @@ tasks:
 # Deployment
 deployment:
   type: docker
-  dockerfile: "server/Dockerfile"
+  dockerfile: "Dockerfile"
   base_image: "python:3.11-slim"
 
 # Tags for HF Hub discovery

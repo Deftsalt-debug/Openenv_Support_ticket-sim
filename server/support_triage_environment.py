@@ -15,18 +15,18 @@ for the agent to triage, with rewards computed per-step by the grader.
 from __future__ import annotations
 
 import uuid
+from copy import deepcopy
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any
 
+from data.tickets import LabeledTicket, generate_ticket_pool
 from models import (
-    StepResult,
     TriageAction,
     TriageObservation,
     TriageState,
 )
-from data.tickets import LabeledTicket, generate_ticket_pool
+from tasks.graders import compute_episode_score, grade_action
 from tasks.task_definitions import TaskDefinition, get_task
-from tasks.graders import grade_action, compute_episode_score
 
 
 class SupportTriageEnvironment:
@@ -43,22 +43,21 @@ class SupportTriageEnvironment:
     episode with a fresh ticket queue.
     """
 
-    # Class-level flag for OpenEnv concurrent-safe marking
-    CONCURRENCY_SAFE = True
+    # Create a separate environment per concurrent episode.
+    CONCURRENCY_SAFE = False
 
     def __init__(self) -> None:
         """Initialize with empty state. Call reset() before step()."""
         self._episode_id: str = ""
-        self._task: Optional[TaskDefinition] = None
-        self._ticket_queue: List[LabeledTicket] = []
+        self._task: TaskDefinition | None = None
+        self._ticket_queue: list[LabeledTicket] = []
         self._current_index: int = 0
         self._step_count: int = 0
-        self._step_rewards: List[float] = []
-        self._action_history: List[Dict[str, Any]] = []
+        self._step_rewards: list[float] = []
+        self._action_history: list[dict[str, Any]] = []
         self._done: bool = True
         self._cumulative_reward: float = 0.0
         self._start_time: str = datetime.now(timezone.utc).isoformat()
-        self._seed: int = 42
 
     # ─────────────────────────────────────────────────────────────────────
     # reset() — Start a new episode
@@ -80,14 +79,15 @@ class SupportTriageEnvironment:
         Returns:
             Initial observation with the first ticket and task instructions.
         """
-        self._task = get_task(task_id)
-        self._seed = seed
-        self._episode_id = str(uuid.uuid4())
-        self._ticket_queue = generate_ticket_pool(
+        task = get_task(task_id)
+        queue = generate_ticket_pool(
             task_id=task_id,
             seed=seed,
-            num_tickets=self._task.num_tickets,
+            num_tickets=task.num_tickets,
         )
+        self._task = task
+        self._episode_id = str(uuid.uuid4())
+        self._ticket_queue = queue
         self._current_index = 0
         self._step_count = 0
         self._step_rewards = []
@@ -110,7 +110,7 @@ class SupportTriageEnvironment:
                 "total_tickets": len(self._ticket_queue),
                 "seed": seed,
             },
-            ticket=first_ticket,
+            ticket=first_ticket.model_copy(),
             task_id=task_id,
             task_instructions=self._task.instructions,
             tickets_remaining=len(self._ticket_queue) - 1,
@@ -136,9 +136,7 @@ class SupportTriageEnvironment:
             RuntimeError: If called before reset() or after episode is done.
         """
         if self._done:
-            raise RuntimeError(
-                "Episode is done. Call reset() to start a new episode."
-            )
+            raise RuntimeError("Episode is done. Call reset() to start a new episode.")
         if self._task is None:
             raise RuntimeError("No task loaded. Call reset() first.")
 
@@ -163,15 +161,17 @@ class SupportTriageEnvironment:
         self._current_index += 1
 
         # Log the action
-        self._action_history.append({
-            "step": self._step_count,
-            "ticket_id": current_labeled.ticket.ticket_id,
-            "action": action.model_dump(exclude_none=True),
-            "reward": step_reward,
-            "field_scores": grade_result.field_scores,
-            "feedback": grade_result.feedback,
-            "penalties": grade_result.penalties,
-        })
+        self._action_history.append(
+            {
+                "step": self._step_count,
+                "ticket_id": current_labeled.ticket.ticket_id,
+                "action": action.model_dump(exclude_none=True),
+                "reward": step_reward,
+                "field_scores": grade_result.field_scores,
+                "feedback": grade_result.feedback,
+                "penalties": grade_result.penalties,
+            }
+        )
 
         # Check if episode is done
         self._done = self._current_index >= len(self._ticket_queue)
@@ -215,15 +215,11 @@ class SupportTriageEnvironment:
                     "grade_feedback": grade_result.feedback,
                     "penalties": grade_result.penalties,
                 },
-                ticket=next_ticket,
+                ticket=next_ticket.model_copy(),
                 task_id=self._task.task_id,
                 task_instructions=self._task.instructions,
-                tickets_remaining=(
-                    len(self._ticket_queue) - self._current_index - 1
-                ),
-                step_feedback=(
-                    f"Step {self._step_count}: {grade_result.feedback}"
-                ),
+                tickets_remaining=(len(self._ticket_queue) - self._current_index - 1),
+                step_feedback=(f"Step {self._step_count}: {grade_result.feedback}"),
                 cumulative_reward=self._cumulative_reward,
             )
 
@@ -248,7 +244,7 @@ class SupportTriageEnvironment:
             cumulative_reward=round(self._cumulative_reward, 4),
             max_possible_reward=float(len(self._ticket_queue)),
             done=self._done,
-            action_history=self._action_history,
+            action_history=deepcopy(self._action_history),
             start_time=self._start_time,
             elapsed_steps=self._step_count,
         )
@@ -257,7 +253,7 @@ class SupportTriageEnvironment:
     # Metadata — for OpenEnv spec
     # ─────────────────────────────────────────────────────────────────────
 
-    def get_metadata(self) -> Dict[str, Any]:
+    def get_metadata(self) -> dict[str, Any]:
         """Return environment metadata for the OpenEnv spec."""
         return {
             "name": "support_triage_env",
@@ -273,5 +269,5 @@ class SupportTriageEnvironment:
         }
 
     def close(self) -> None:
-        """Clean up resources (no-op for this stateless env)."""
-        pass
+        """Release the queue and history. Another reset is safe."""
+        self.__init__()
