@@ -16,8 +16,8 @@ from __future__ import annotations
 
 import hashlib
 import random
+from copy import deepcopy
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
 
 from models import (
     Category,
@@ -39,7 +39,7 @@ class GroundTruth:
     assigned_team: Team
     decision: ReviewDecision
     escalation_required: bool = False
-    required_response_elements: List[str] = field(default_factory=list)
+    required_response_elements: list[str] = field(default_factory=list)
     explanation: str = ""
 
 
@@ -55,7 +55,7 @@ class LabeledTicket:
 # Routing rules — deterministic team assignment based on (category, priority)
 # ─────────────────────────────────────────────────────────────────────────────
 
-ROUTING_TABLE: Dict[Category, Team] = {
+ROUTING_TABLE: dict[Category, Team] = {
     Category.BILLING: Team.BILLING_OPS,
     Category.TECHNICAL: Team.ENGINEERING,
     Category.ACCOUNT: Team.ACCOUNT_MGMT,
@@ -69,7 +69,7 @@ ROUTING_TABLE: Dict[Category, Team] = {
 
 def _make_ticket_id(index: int, seed: int) -> str:
     """Deterministic ticket ID from index + seed."""
-    h = hashlib.md5(f"{seed}-{index}".encode()).hexdigest()[:8]
+    h = hashlib.md5(f"{seed}-{index}".encode(), usedforsecurity=False).hexdigest()[:8]
     return f"TKT-{h.upper()}"
 
 
@@ -77,7 +77,7 @@ def _make_ticket_id(index: int, seed: int) -> str:
 # Ticket templates — realistic scenarios with clear ground-truth signals
 # ─────────────────────────────────────────────────────────────────────────────
 
-_TICKET_TEMPLATES: List[dict] = [
+_TICKET_TEMPLATES: list[dict] = [
     # ── P0 CRITICAL ──────────────────────────────────────────────────────
     {
         "subject": "URGENT: Production API returning 500 errors for all customers",
@@ -106,7 +106,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.ESCALATE,
             escalation_required=True,
             required_response_elements=[
-                "acknowledge_urgency", "escalation_confirmation",
+                "acknowledge_urgency",
+                "escalation_confirmation",
                 "estimated_response_time",
             ],
             explanation="Production outage affecting all users = P0 + escalate",
@@ -139,7 +140,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.ESCALATE,
             escalation_required=True,
             required_response_elements=[
-                "acknowledge_urgency", "security_protocol",
+                "acknowledge_urgency",
+                "security_protocol",
                 "escalation_confirmation",
             ],
             explanation="Active security breach = P0 + Security Team + escalate",
@@ -175,7 +177,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.ESCALATE,
             escalation_required=True,
             required_response_elements=[
-                "acknowledge_impact", "investigation_steps",
+                "acknowledge_impact",
+                "investigation_steps",
                 "estimated_response_time",
             ],
             explanation="Payment flow broken for Pro customer = P1 + Engineering",
@@ -208,7 +211,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.RESPOND,
             escalation_required=False,
             required_response_elements=[
-                "acknowledge_issue", "refund_confirmation",
+                "acknowledge_issue",
+                "refund_confirmation",
                 "prevention_steps",
             ],
             explanation="Repeat billing error with clear invoices = P1 + Billing Ops",
@@ -240,7 +244,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.RESPOND,
             escalation_required=False,
             required_response_elements=[
-                "acknowledge_urgency", "recovery_steps",
+                "acknowledge_urgency",
+                "recovery_steps",
                 "identity_verification",
             ],
             explanation="Account lockout with upcoming deadline = P1 + Account Mgmt",
@@ -274,7 +279,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.RESPOND,
             escalation_required=False,
             required_response_elements=[
-                "acknowledge_issue", "investigation_steps",
+                "acknowledge_issue",
+                "investigation_steps",
                 "workaround_suggestion",
             ],
             explanation="Degraded performance, not outage = P2 + Engineering",
@@ -307,7 +313,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.RESPOND,
             escalation_required=False,
             required_response_elements=[
-                "documentation_link", "setup_guidance",
+                "documentation_link",
+                "setup_guidance",
                 "offer_call",
             ],
             explanation="New enterprise onboarding SSO request = P2 + Customer Success",
@@ -338,7 +345,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.AUTO_RESOLVE,
             escalation_required=False,
             required_response_elements=[
-                "acknowledge_feedback", "roadmap_reference",
+                "acknowledge_feedback",
+                "roadmap_reference",
             ],
             explanation="Positive feature request, non-urgent = P3 + Product + auto-resolve",
         ),
@@ -395,7 +403,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.RESPOND,
             escalation_required=False,
             required_response_elements=[
-                "pricing_info", "discount_details",
+                "pricing_info",
+                "discount_details",
             ],
             explanation="Routine billing inquiry = P3 + Billing Ops + respond",
         ),
@@ -428,7 +437,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.RESPOND,
             escalation_required=False,
             required_response_elements=[
-                "acknowledge_issue", "investigation_steps",
+                "acknowledge_issue",
+                "investigation_steps",
                 "workaround_suggestion",
             ],
             explanation="Intermittent webhook failures, worsening = P2 + Engineering",
@@ -461,7 +471,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.RESPOND,
             escalation_required=False,
             required_response_elements=[
-                "seat_expansion_process", "pricing_info",
+                "seat_expansion_process",
+                "pricing_info",
                 "invoicing_options",
             ],
             explanation="Enterprise seat expansion = P2 + Account Mgmt + respond",
@@ -497,8 +508,10 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.ESCALATE,
             escalation_required=True,
             required_response_elements=[
-                "acknowledge_urgency", "empathy",
-                "escalation_confirmation", "timeline_commitment",
+                "acknowledge_urgency",
+                "empathy",
+                "escalation_confirmation",
+                "timeline_commitment",
             ],
             explanation=(
                 "Angry enterprise customer with legal threat + technical root "
@@ -534,7 +547,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.RESPOND,
             escalation_required=False,
             required_response_elements=[
-                "compliance_info", "documentation_link",
+                "compliance_info",
+                "documentation_link",
                 "offer_call",
             ],
             explanation="Compliance/security pre-sales inquiry = P2 + Security Team",
@@ -566,7 +580,8 @@ _TICKET_TEMPLATES: List[dict] = [
             decision=ReviewDecision.RESPOND,
             escalation_required=False,
             required_response_elements=[
-                "encouragement", "step_by_step_guidance",
+                "encouragement",
+                "step_by_step_guidance",
                 "documentation_link",
             ],
             explanation="New free-tier user onboarding = P3 + Customer Success",
@@ -579,11 +594,12 @@ _TICKET_TEMPLATES: List[dict] = [
 # Public API — ticket pool generation
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def generate_ticket_pool(
     task_id: str,
     seed: int = 42,
-    num_tickets: Optional[int] = None,
-) -> List[LabeledTicket]:
+    num_tickets: int | None = None,
+) -> list[LabeledTicket]:
     """
     Generate a pool of labeled tickets for a given task.
 
@@ -599,7 +615,11 @@ def generate_ticket_pool(
 
     # Default ticket counts per task
     defaults = {"task_1": 5, "task_2": 8, "task_3": 10}
-    n = num_tickets or defaults.get(task_id, 5)
+    if task_id not in defaults:
+        raise ValueError("Unknown task")
+    n = defaults[task_id] if num_tickets is None else num_tickets
+    if n < 1:
+        raise ValueError("num_tickets must be positive")
 
     # Select templates based on difficulty
     if task_id == "task_1":
@@ -611,6 +631,7 @@ def generate_ticket_pool(
     else:
         # Hard: all tickets including tricky ones
         indices = list(range(len(_TICKET_TEMPLATES)))
+        rng.shuffle(indices)
 
     # Cycle through selected templates to reach num_tickets
     selected = []
@@ -633,7 +654,7 @@ def generate_ticket_pool(
         )
 
         selected.append(
-            LabeledTicket(ticket=ticket, ground_truth=template["ground_truth"])
+            LabeledTicket(ticket=ticket, ground_truth=deepcopy(template["ground_truth"]))
         )
 
     rng.shuffle(selected)

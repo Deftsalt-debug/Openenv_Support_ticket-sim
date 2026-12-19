@@ -1,34 +1,20 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# Support Triage Environment — Root Dockerfile
-# Build from project root: docker build -t support-triage-env:latest .
-# Run:    docker run -p 8000:8000 support-triage-env:latest
-# ─────────────────────────────────────────────────────────────────────────────
-
+FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
 FROM python:3.11-slim-bookworm
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
-
+COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    UV_NO_CACHE=1 HOST=0.0.0.0 PORT=8000 PATH="/app/.venv/bin:$PATH"
 
-# System dependencies
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends curl && \
-    rm -rf /var/lib/apt/lists/*
-
-# Python dependencies
-COPY server/requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir -r /tmp/requirements.txt && \
-    rm /tmp/requirements.txt
-
-# Application code
-COPY . /app/
-
-# Health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:8000/health || exit 1
-
+COPY pyproject.toml uv.lock README.md ./
+RUN uv sync --frozen --no-dev --no-install-project
+COPY models.py client.py inference.py support_triage_env.py openenv.yaml ./
+COPY server server
+COPY data data
+COPY tasks tasks
+COPY baseline baseline
+RUN uv sync --locked --no-dev --no-editable
+USER 65532:65532
 EXPOSE 8000
-
-CMD ["uvicorn", "server.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
+    CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:'+os.environ['PORT']+'/health',timeout=2).close()"
+CMD ["server"]

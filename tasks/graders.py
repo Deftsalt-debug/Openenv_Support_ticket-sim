@@ -17,8 +17,8 @@ Graders are fully deterministic given (action, ground_truth) — no randomness.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
 
+from data.tickets import GroundTruth
 from models import (
     Category,
     Priority,
@@ -27,8 +27,6 @@ from models import (
     Team,
     TriageAction,
 )
-from data.tickets import GroundTruth
-
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Scoring weights per task
@@ -57,7 +55,7 @@ TASK_3_WEIGHTS = {
 }
 
 
-def _get_weights(task_id: str) -> Dict[str, float]:
+def _get_weights(task_id: str) -> dict[str, float]:
     return {
         "task_1": TASK_1_WEIGHTS,
         "task_2": TASK_2_WEIGHTS,
@@ -77,7 +75,7 @@ _PRIORITY_ORDER = [
 ]
 
 
-def score_priority(predicted: Optional[Priority], expected: Priority) -> float:
+def score_priority(predicted: Priority | None, expected: Priority) -> float:
     """
     Score priority classification with partial credit.
 
@@ -126,7 +124,7 @@ _RELATED_TEAMS = {
 }
 
 
-def score_category(predicted: Optional[Category], expected: Category) -> float:
+def score_category(predicted: Category | None, expected: Category) -> float:
     """Exact match = 1.0, related category = 0.4, else 0.0."""
     if predicted is None:
         return 0.0
@@ -138,10 +136,11 @@ def score_category(predicted: Optional[Category], expected: Category) -> float:
 
 
 def score_sentiment(
-    predicted: Optional[Sentiment], expected: Sentiment,
+    predicted: Sentiment | None,
+    expected: Sentiment,
 ) -> float:
     """
-    Exact match = 1.0, adjacent sentiment = 0.5, else 0.0.
+    Exact match = 1.0, adjacent = 0.5, distance two = 0.15, else 0.0.
     Adjacency: ANGRY↔FRUSTRATED, FRUSTRATED↔NEUTRAL, NEUTRAL↔SATISFIED.
     """
     if predicted is None:
@@ -163,7 +162,7 @@ def score_sentiment(
     return {1: 0.5, 2: 0.15}.get(dist, 0.0)
 
 
-def score_team(predicted: Optional[Team], expected: Team) -> float:
+def score_team(predicted: Team | None, expected: Team) -> float:
     """Exact match = 1.0, related team = 0.4, else 0.0."""
     if predicted is None:
         return 0.0
@@ -175,7 +174,8 @@ def score_team(predicted: Optional[Team], expected: Team) -> float:
 
 
 def score_decision(
-    predicted: Optional[ReviewDecision], expected: ReviewDecision,
+    predicted: ReviewDecision | None,
+    expected: ReviewDecision,
 ) -> float:
     """Exact match = 1.0, else 0.0. No partial credit for decisions."""
     if predicted is None:
@@ -190,109 +190,233 @@ def score_decision(
 # Keyword sets that indicate a response element is present
 _RESPONSE_ELEMENT_KEYWORDS = {
     "acknowledge_urgency": [
-        "understand", "urgency", "urgent", "immediately", "priority",
-        "right away", "seriously", "critical",
+        "understand",
+        "urgency",
+        "urgent",
+        "immediately",
+        "priority",
+        "right away",
+        "seriously",
+        "critical",
     ],
     "acknowledge_impact": [
-        "impact", "affecting", "understand", "recognize", "serious",
-        "disruption", "sorry",
+        "impact",
+        "affecting",
+        "understand",
+        "recognize",
+        "serious",
+        "disruption",
+        "sorry",
     ],
     "acknowledge_issue": [
-        "sorry", "understand", "looking into", "aware", "investigating",
-        "issue", "concern", "apologize",
+        "sorry",
+        "understand",
+        "looking into",
+        "aware",
+        "investigating",
+        "issue",
+        "concern",
+        "apologize",
     ],
     "acknowledge_feedback": [
-        "thank", "appreciate", "feedback", "suggestion", "great idea",
+        "thank",
+        "appreciate",
+        "feedback",
+        "suggestion",
+        "great idea",
         "noted",
     ],
     "escalation_confirmation": [
-        "escalat", "senior", "manager", "team lead", "engineering team",
-        "specialist", "immediately",
+        "escalat",
+        "senior",
+        "manager",
+        "team lead",
+        "engineering team",
+        "specialist",
+        "immediately",
     ],
     "security_protocol": [
-        "security", "audit", "invalidat", "rotat", "session", "investigate",
+        "security",
+        "audit",
+        "invalidat",
+        "rotat",
+        "session",
+        "investigate",
         "log",
     ],
     "estimated_response_time": [
-        "within", "hour", "minute", "shortly", "soon", "update",
-        "get back", "follow up",
+        "within",
+        "hour",
+        "minute",
+        "shortly",
+        "soon",
+        "update",
+        "get back",
+        "follow up",
     ],
     "investigation_steps": [
-        "investigat", "look into", "check", "review", "diagnos",
-        "examin", "analyz",
+        "investigat",
+        "look into",
+        "check",
+        "review",
+        "diagnos",
+        "examin",
+        "analyz",
     ],
     "workaround_suggestion": [
-        "meanwhile", "workaround", "temporary", "in the meantime",
-        "try", "alternative",
+        "meanwhile",
+        "workaround",
+        "temporary",
+        "in the meantime",
+        "try",
+        "alternative",
     ],
     "refund_confirmation": [
-        "refund", "credit", "reverse", "reimburse", "compensat",
+        "refund",
+        "credit",
+        "reverse",
+        "reimburse",
+        "compensat",
     ],
     "prevention_steps": [
-        "prevent", "ensure", "going forward", "monitor", "fix",
+        "prevent",
+        "ensure",
+        "going forward",
+        "monitor",
+        "fix",
         "resolved",
     ],
     "recovery_steps": [
-        "recover", "reset", "restore", "backup", "code", "verify",
+        "recover",
+        "reset",
+        "restore",
+        "backup",
+        "code",
+        "verify",
         "unlock",
     ],
     "identity_verification": [
-        "verify", "identity", "confirm", "authenticat", "proof",
+        "verify",
+        "identity",
+        "confirm",
+        "authenticat",
+        "proof",
         "security question",
     ],
     "documentation_link": [
-        "doc", "guide", "article", "resource", "help center",
-        "instruction", "tutorial",
+        "doc",
+        "guide",
+        "article",
+        "resource",
+        "help center",
+        "instruction",
+        "tutorial",
     ],
     "setup_guidance": [
-        "setup", "configure", "step", "follow", "guide", "instruction",
+        "setup",
+        "configure",
+        "step",
+        "follow",
+        "guide",
+        "instruction",
         "walk",
     ],
     "offer_call": [
-        "call", "meeting", "schedule", "discuss", "chat", "connect",
+        "call",
+        "meeting",
+        "schedule",
+        "discuss",
+        "chat",
+        "connect",
         "speak",
     ],
     "roadmap_reference": [
-        "roadmap", "plan", "consider", "backlog", "future", "list",
+        "roadmap",
+        "plan",
+        "consider",
+        "backlog",
+        "future",
+        "list",
         "track",
     ],
     "thank_user": [
-        "thank", "appreciate", "grateful",
+        "thank",
+        "appreciate",
+        "grateful",
     ],
     "pricing_info": [
-        "price", "pricing", "cost", "$", "plan", "subscription",
+        "price",
+        "pricing",
+        "cost",
+        "$",
+        "plan",
+        "subscription",
     ],
     "discount_details": [
-        "discount", "saving", "annual", "yearly", "%",
+        "discount",
+        "saving",
+        "annual",
+        "yearly",
+        "%",
     ],
     "seat_expansion_process": [
-        "seat", "add", "expand", "provision", "license",
+        "seat",
+        "add",
+        "expand",
+        "provision",
+        "license",
     ],
     "invoicing_options": [
-        "invoice", "billing", "quarterly", "arrangement", "payment",
+        "invoice",
+        "billing",
+        "quarterly",
+        "arrangement",
+        "payment",
     ],
     "compliance_info": [
-        "complian", "hipaa", "soc", "encrypt", "certif",
+        "complian",
+        "hipaa",
+        "soc",
+        "encrypt",
+        "certif",
     ],
     "empathy": [
-        "understand", "sorry", "apologize", "appreciate",
-        "frustrat", "inconvenien",
+        "understand",
+        "sorry",
+        "apologize",
+        "appreciate",
+        "frustrat",
+        "inconvenien",
     ],
     "timeline_commitment": [
-        "within", "hour", "by end of", "timeline", "commit", "deadline",
+        "within",
+        "hour",
+        "by end of",
+        "timeline",
+        "commit",
+        "deadline",
     ],
     "encouragement": [
-        "great question", "no worries", "happy to help", "don't hesitate",
-        "glad", "welcome",
+        "great question",
+        "no worries",
+        "happy to help",
+        "don't hesitate",
+        "glad",
+        "welcome",
     ],
     "step_by_step_guidance": [
-        "step", "first", "then", "next", "follow", "start by",
+        "step",
+        "first",
+        "then",
+        "next",
+        "follow",
+        "start by",
     ],
 }
 
 
 def score_draft_response(
-    draft: Optional[str],
+    draft: str | None,
     ground_truth: GroundTruth,
     customer_name: str,
 ) -> float:
@@ -301,7 +425,7 @@ def score_draft_response(
 
     Components (each out of 1.0, averaged):
       - Length appropriateness: 50–300 chars → 1.0, outside range → penalty
-      - Name personalization: mentions customer name → 0.2 bonus
+      - Name personalization: mentions the first name → 1.0, otherwise 0.3
       - Required elements: fraction of required elements present
     """
     if not draft or not draft.strip():
@@ -325,7 +449,8 @@ def score_draft_response(
     scores.append(length_score)
 
     # 2. Name personalization
-    name_score = 1.0 if customer_name.lower().split()[0] in draft_lower else 0.3
+    names = customer_name.lower().split()
+    name_score = 1.0 if names and names[0] in draft_lower else 0.3
     scores.append(name_score)
 
     # 3. Required elements coverage
@@ -345,7 +470,7 @@ def score_draft_response(
 
 
 def score_escalation_reason(
-    reason: Optional[str],
+    reason: str | None,
     ground_truth: GroundTruth,
 ) -> float:
     """
@@ -375,20 +500,22 @@ def score_escalation_reason(
 # Grading result
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 @dataclass
 class GradeResult:
     """Detailed grading breakdown for a single step."""
 
     total_score: float  # [0.0, 1.0]
-    field_scores: Dict[str, float]  # Per-field scores
-    field_weights: Dict[str, float]  # Per-field weights
+    field_scores: dict[str, float]  # Per-field scores
+    field_weights: dict[str, float]  # Per-field weights
     feedback: str  # Human-readable feedback
-    penalties: List[str] = field(default_factory=list)
+    penalties: list[str] = field(default_factory=list)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Main grading function
 # ─────────────────────────────────────────────────────────────────────────────
+
 
 def grade_action(
     action: TriageAction,
@@ -403,12 +530,12 @@ def grade_action(
     breakdown, and human-readable feedback.
     """
     weights = _get_weights(task_id)
-    field_scores: Dict[str, float] = {}
-    penalties: List[str] = []
-    feedback_parts: List[str] = []
+    field_scores: dict[str, float] = {}
+    penalties: list[str] = []
+    feedback_parts: list[str] = []
 
     # Score each evaluated field
-    for fld, w in weights.items():
+    for fld in weights:
         if fld == "priority":
             s = score_priority(action.priority, ground_truth.priority)
             field_scores["priority"] = s
@@ -433,8 +560,7 @@ def grade_action(
                 feedback_parts.append("Category: correct")
             elif s > 0:
                 feedback_parts.append(
-                    f"Category: partially correct (related to "
-                    f"{ground_truth.category.value})"
+                    f"Category: partially correct (related to {ground_truth.category.value})"
                 )
             else:
                 feedback_parts.append(
@@ -462,8 +588,7 @@ def grade_action(
                 feedback_parts.append("Team routing: close (related team)")
             else:
                 feedback_parts.append(
-                    f"Team routing: incorrect "
-                    f"(expected {ground_truth.assigned_team.value})"
+                    f"Team routing: incorrect (expected {ground_truth.assigned_team.value})"
                 )
 
         elif fld == "decision":
@@ -473,13 +598,14 @@ def grade_action(
                 feedback_parts.append("Decision: correct")
             else:
                 feedback_parts.append(
-                    f"Decision: incorrect "
-                    f"(expected {ground_truth.decision.value})"
+                    f"Decision: incorrect (expected {ground_truth.decision.value})"
                 )
 
         elif fld == "draft_response":
             s = score_draft_response(
-                action.draft_response, ground_truth, customer_name,
+                action.draft_response,
+                ground_truth,
+                customer_name,
             )
             field_scores["draft_response"] = s
             if s >= 0.8:
@@ -499,16 +625,10 @@ def grade_action(
                 penalties.append("Missing escalation reason for escalated ticket")
 
     # Compute weighted total
-    total = sum(
-        field_scores.get(f, 0.0) * w for f, w in weights.items()
-    )
+    total = sum(field_scores.get(f, 0.0) * w for f, w in weights.items())
 
     # Apply penalty for completely empty actions (anti-gaming)
-    all_none = all(
-        getattr(action, f) is None
-        for f in weights.keys()
-        if hasattr(action, f)
-    )
+    all_none = not any(getattr(action, key) for key in weights)
     if all_none:
         total = 0.0
         penalties.append("Empty action — no fields populated")
@@ -522,7 +642,7 @@ def grade_action(
     return GradeResult(
         total_score=round(total, 4),
         field_scores={k: round(v, 4) for k, v in field_scores.items()},
-        field_weights=weights,
+        field_weights=weights.copy(),
         feedback=feedback,
         penalties=penalties,
     )
@@ -532,7 +652,8 @@ def grade_action(
 # Episode-level scoring
 # ─────────────────────────────────────────────────────────────────────────────
 
-def compute_episode_score(step_rewards: List[float]) -> float:
+
+def compute_episode_score(step_rewards: list[float]) -> float:
     """
     Compute the final episode score as the mean of all step rewards.
 
