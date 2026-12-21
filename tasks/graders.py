@@ -510,6 +510,7 @@ class GradeResult:
     field_weights: dict[str, float]  # Per-field weights
     feedback: str  # Human-readable feedback
     penalties: list[str] = field(default_factory=list)
+    field_feedback: dict[str, str] = field(default_factory=dict)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -532,7 +533,7 @@ def grade_action(
     weights = _get_weights(task_id)
     field_scores: dict[str, float] = {}
     penalties: list[str] = []
-    feedback_parts: list[str] = []
+    explanations: dict[str, str] = {}
 
     # Score each evaluated field
     for fld in weights:
@@ -540,16 +541,14 @@ def grade_action(
             s = score_priority(action.priority, ground_truth.priority)
             field_scores["priority"] = s
             if s == 1.0:
-                feedback_parts.append("Priority: correct")
+                explanations[fld] = "Priority: correct"
             elif s > 0:
-                feedback_parts.append(
+                explanations[fld] = (
                     f"Priority: close (expected {ground_truth.priority.value}, "
                     f"got {action.priority.value if action.priority else 'None'})"
                 )
             else:
-                feedback_parts.append(
-                    f"Priority: incorrect (expected {ground_truth.priority.value})"
-                )
+                explanations[fld] = f"Priority: incorrect (expected {ground_truth.priority.value})"
                 if action.priority is None:
                     penalties.append("Missing priority classification")
 
@@ -557,25 +556,23 @@ def grade_action(
             s = score_category(action.category, ground_truth.category)
             field_scores["category"] = s
             if s == 1.0:
-                feedback_parts.append("Category: correct")
+                explanations[fld] = "Category: correct"
             elif s > 0:
-                feedback_parts.append(
+                explanations[fld] = (
                     f"Category: partially correct (related to {ground_truth.category.value})"
                 )
             else:
-                feedback_parts.append(
-                    f"Category: incorrect (expected {ground_truth.category.value})"
-                )
+                explanations[fld] = f"Category: incorrect (expected {ground_truth.category.value})"
 
         elif fld == "sentiment":
             s = score_sentiment(action.sentiment, ground_truth.sentiment)
             field_scores["sentiment"] = s
             if s == 1.0:
-                feedback_parts.append("Sentiment: correct")
+                explanations[fld] = "Sentiment: correct"
             elif s > 0:
-                feedback_parts.append("Sentiment: close")
+                explanations[fld] = "Sentiment: close"
             else:
-                feedback_parts.append(
+                explanations[fld] = (
                     f"Sentiment: incorrect (expected {ground_truth.sentiment.value})"
                 )
 
@@ -583,11 +580,11 @@ def grade_action(
             s = score_team(action.assigned_team, ground_truth.assigned_team)
             field_scores["assigned_team"] = s
             if s == 1.0:
-                feedback_parts.append("Team routing: correct")
+                explanations[fld] = "Team routing: correct"
             elif s > 0:
-                feedback_parts.append("Team routing: close (related team)")
+                explanations[fld] = "Team routing: close (related team)"
             else:
-                feedback_parts.append(
+                explanations[fld] = (
                     f"Team routing: incorrect (expected {ground_truth.assigned_team.value})"
                 )
 
@@ -595,11 +592,9 @@ def grade_action(
             s = score_decision(action.decision, ground_truth.decision)
             field_scores["decision"] = s
             if s == 1.0:
-                feedback_parts.append("Decision: correct")
+                explanations[fld] = "Decision: correct"
             else:
-                feedback_parts.append(
-                    f"Decision: incorrect (expected {ground_truth.decision.value})"
-                )
+                explanations[fld] = f"Decision: incorrect (expected {ground_truth.decision.value})"
 
         elif fld == "draft_response":
             s = score_draft_response(
@@ -609,20 +604,27 @@ def grade_action(
             )
             field_scores["draft_response"] = s
             if s >= 0.8:
-                feedback_parts.append("Response: good quality")
+                explanations[fld] = "Response: good quality"
             elif s >= 0.5:
-                feedback_parts.append("Response: acceptable but could improve")
+                explanations[fld] = "Response: acceptable but could improve"
             elif s > 0:
-                feedback_parts.append("Response: needs improvement")
+                explanations[fld] = "Response: needs improvement"
             else:
-                feedback_parts.append("Response: missing or empty")
+                explanations[fld] = "Response: missing or empty"
                 penalties.append("Missing draft response")
 
         elif fld == "escalation_reason":
             s = score_escalation_reason(action.escalation_reason, ground_truth)
             field_scores["escalation_reason"] = s
-            if ground_truth.escalation_required and s == 0.0:
+            if s == 1.0:
+                explanations[fld] = "Escalation: correct"
+            elif not ground_truth.escalation_required:
+                explanations[fld] = "Escalation: this ticket did not require escalation"
+            elif s == 0.0:
+                explanations[fld] = "Escalation: explain why a specialist is needed"
                 penalties.append("Missing escalation reason for escalated ticket")
+            else:
+                explanations[fld] = "Escalation: include a specific reason and the help needed"
 
     # Compute weighted total
     total = sum(field_scores.get(f, 0.0) * w for f, w in weights.items())
@@ -632,18 +634,19 @@ def grade_action(
     if all_none:
         total = 0.0
         penalties.append("Empty action — no fields populated")
-        feedback_parts = ["No triage action provided. Please fill in the required fields."]
+        feedback = "No triage action provided. Please fill in the required fields."
+    else:
+        feedback = " | ".join(explanations.values()) or "No feedback."
 
     # Clamp to [0, 1]
     total = max(0.0, min(1.0, total))
-
-    feedback = " | ".join(feedback_parts) if feedback_parts else "No feedback."
 
     return GradeResult(
         total_score=round(total, 4),
         field_scores={k: round(v, 4) for k, v in field_scores.items()},
         field_weights=weights.copy(),
         feedback=feedback,
+        field_feedback={k: v.partition(": ")[2] for k, v in explanations.items()},
         penalties=penalties,
     )
 

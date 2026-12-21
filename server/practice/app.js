@@ -189,17 +189,25 @@ function displayResult() {
       ? 'Queue score · ' + pct(current.metadata.episode_score)
       : 'Ticket score · ' + pct(record.score),
   );
-  set('last', done ? 'Last ticket · ' + record.subject + ' · ' + pct(record.score) : record.subject);
+  set(
+    'last',
+    done
+      ? 'Last ticket · ' + record.ticket.subject + ' · ' + pct(record.score)
+      : record.ticket.subject,
+  );
   const scores = get('scores');
   scores.replaceChildren();
-  const feedback = record.feedback.split(' | ');
   for (const [field, score] of Object.entries(record.fields)) {
     const label = fieldNames[field] || words(field);
     const input = record.action[field];
     const choice = options.choices[field] && input ? ' · ' + words(input) : '';
-    const message = feedback.shift() || '';
-    const detail = score === 1 ? '' : message.replace(/^[^:]+: /, '').replace(/_/g, ' ');
-    row(scores, label + choice, pct(score), detail ? detail[0].toUpperCase() + detail.slice(1) : '');
+    const detail = score === 1 ? '' : (record.details?.[field] || '').replaceAll('_', ' ');
+    row(
+      scores,
+      label + choice,
+      pct(score),
+      detail ? detail[0].toUpperCase() + detail.slice(1) : '',
+    );
   }
   get('penalties').replaceChildren(...record.penalties.map((text) => make('li', text)));
   set('next', done ? 'Review queue' : 'Next ticket →');
@@ -224,8 +232,8 @@ function review() {
   records.forEach((r, i) => {
     const details = make('details');
     details.open = i === records.length - 1;
-    details.append(make('summary', i + 1 + '. ' + r.subject + ' · ' + pct(r.score)));
-    const body = make('p', r.message);
+    details.append(make('summary', i + 1 + '. ' + r.ticket.subject + ' · ' + pct(r.score)));
+    const body = make('p', r.ticket.body);
     body.className = 'original';
     details.append(body);
     for (const [name, value] of Object.entries(r.action)) {
@@ -237,7 +245,19 @@ function review() {
       );
       details.append(item);
     }
-    for (const text of [...r.feedback.split(' | '), ...r.penalties]) details.append(make('p', text));
+    for (const [key, score] of Object.entries(r.fields)) {
+      const detail = r.details?.[key];
+      details.append(
+        make(
+          'p',
+          fieldNames[key] +
+            ' · ' +
+            pct(score) +
+            (detail ? ' · ' + detail.replaceAll('_', ' ') : ''),
+        ),
+      );
+    }
+    for (const text of r.penalties) details.append(make('p', text));
     list.append(details);
   });
   get('history').showModal();
@@ -294,6 +314,14 @@ function send(socket, payload) {
   });
 }
 
+// TicketData and the grader's field scores are flat JSON objects. Compare all
+// values, even when a new server serializes the fields in a different order.
+function sameFields(left, right) {
+  if (!left || !right) return left === right;
+  const keys = Object.keys(left);
+  return keys.length === Object.keys(right).length && keys.every((key) => left[key] === right[key]);
+}
+
 async function connect(task, nextSeed, resume = false) {
   if (pending) return;
   busy(true);
@@ -307,16 +335,23 @@ async function connect(task, nextSeed, resume = false) {
     if (resume) {
       // Recreate only acknowledged answers. A submission interrupted in flight
       // stays in the form until the user explicitly submits again.
-      const mismatch = new Error('The queue has changed. Keep your answers open or start a new queue.');
+      const mismatch = new Error(
+        'The queue has changed. Keep your answers open or start a new queue.',
+      );
       for (const record of records) {
-        if (observation.ticket?.ticket_id !== record.id || observation.ticket.subject !== record.subject)
-          throw mismatch;
+        if (!sameFields(observation.ticket, record.ticket)) throw mismatch;
         observation = await send(candidate, { type: 'step', action: record.action });
-        if (observation.reward !== record.score) throw mismatch;
+        if (
+          observation.reward !== record.score ||
+          !sameFields(observation.metadata?.field_scores, record.fields)
+        )
+          throw mismatch;
       }
       if (
-        observation.ticket?.ticket_id !== current.ticket?.ticket_id ||
-        observation.ticket?.subject !== current.ticket?.subject ||
+        !sameFields(observation.ticket, current.ticket) ||
+        observation.task_id !== current.task_id ||
+        observation.task_instructions !== current.task_instructions ||
+        observation.tickets_remaining !== current.tickets_remaining ||
         observation.done !== current.done
       )
         throw mismatch;
@@ -324,7 +359,9 @@ async function connect(task, nextSeed, resume = false) {
     session?.close();
     session = candidate;
     session.addEventListener('close', () => {
-      if (candidate !== session || current.done) return;
+      // An active reset or submission owns the busy state until its own
+      // promise settles. A previous connection cannot release its lock.
+      if (pending || candidate !== session || current.done) return;
       busy(false);
       announce(failure, true);
     });
@@ -355,9 +392,8 @@ get('action').onsubmit = async (event) => {
     const result = await send(session, { type: 'step', action });
     const m = result.metadata;
     records.push({
-      id: t.ticket_id,
-      subject: t.subject,
-      message: t.body,
+      ticket: t,
+      details: m.field_feedback,
       action,
       score: result.reward,
       fields: m.field_scores,
@@ -394,7 +430,18 @@ get('review').onclick = review;
 get('next').onclick = () => (current.done ? review() : displayTicket());
 get('export').onclick = () => {
   const data = JSON.stringify(
-    { task_id: exercise.id, seed, score: current.metadata.episode_score, records },
+    {
+      task_id: exercise.id,
+      seed,
+      score: current.metadata.episode_score,
+      // Keep extra customer context in memory only. The download retains the original shape.
+      records: records.map(({ ticket, details, ...graded }) => ({
+        id: ticket.ticket_id,
+        subject: ticket.subject,
+        message: ticket.body,
+        ...graded,
+      })),
+    },
     null,
     2,
   );

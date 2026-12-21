@@ -27,7 +27,7 @@ Run `server` after installation and open [Triage desk](http://127.0.0.1:8000/pra
 
 ![Practice a synthetic documentation ticket](docs/practice.jpg)
 
-Each tab uses a separate WebSocket and the same grader as the Python client. No keys or model calls are needed. Drafts never go to a customer. Keep the tab open. Reconnecting replays only confirmed answers on a fresh socket and checks the result before you continue. Reloading the page, closing the tab or starting another queue clears that tab's work. The browser seed control accepts signed 32-bit integers.
+Each tab uses a separate WebSocket and the same grader as the Python client. No keys or model calls are needed. Drafts never go to a customer. Keep the tab open. Reconnecting compares each complete ticket before replaying a confirmed answer on a fresh socket. Each reward and its field scores must still match. A changed queue leaves the draft in place and pauses submission. Reloading the page, closing the tab or starting another queue clears that tab's work. The browser seed control accepts signed 32-bit integers.
 
 ## Run locally
 
@@ -64,3 +64,7 @@ With uv and Make installed, run `uv sync --locked --extra dev --extra baseline` 
 For a paid model run, configure `OPENAI_API_KEY` and use `uv run --no-sync triage-baseline --mode local`. Results go to `baseline_results.json`. The evaluation harness in `inference.py` uses `HF_TOKEN` or `API_KEY`, plus optional `MODEL_NAME` and `API_BASE_URL`. Only use providers you trust.
 
 [Scoring rules](tasks/graders.py) · [Task definitions](tasks/task_definitions.py) · [Audit and licensing question](AUDIT.md)
+
+## Practice screen regression checks
+
+Run `node --test tests/practice.test.cjs` with Node.js 22 or later to test interrupted connections and queue changes. These tests use only built-in modules and synthetic tickets. The Python suite checks that every graded field has its own explanation.

@@ -52,3 +52,15 @@ def test_public_choices_match_the_grader(http: TestClient) -> None:
         assert item["fields"] == task.evaluated_fields
         assert item["count"] == task.num_tickets
     assert COOKIE not in http.cookies
+
+
+def test_explanation_for_every_field_including_escalation(http: TestClient) -> None:
+    with http.websocket_connect("/ws") as socket:
+        socket.send_json({"type": "reset", "task_id": "task_3", "seed": 42})
+        assert socket.receive_json()["ticket"]
+        for _ in range(10):
+            socket.send_json({"type": "step", "action": {"priority": "P3_LOW"}})
+            meta = socket.receive_json()["metadata"]
+            assert meta["field_feedback"].keys() == meta["field_scores"].keys()
+            assert meta["field_feedback"]["escalation_reason"]
+            assert meta["field_feedback"]["priority"]
