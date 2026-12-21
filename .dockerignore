@@ -18,3 +18,8 @@
 **/__pycache__/
 **/*.json
 **/.env*
+
+!server/practice/
+!server/practice/*.html
+!server/practice/*.css
+!server/practice/*.js

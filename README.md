@@ -21,6 +21,14 @@ Evaluate a support agent on a seeded queue of synthetic tickets. Each step grade
 
 The hard task samples from 15 scenarios. Draft grading uses length, the customer’s name and keyword matches. Treat this score as a heuristic.
 
+## Practise in a browser
+
+Run `server` after installation and open [Triage desk](http://127.0.0.1:8000/practice). The first queue is ready to grade. **New queue** changes the exercise or seed. **Guide** explains the rubric. Check one decision at a time and use **Review** to compare a ticket, your answer and the grader’s feedback. At the end, **Save results** downloads a JSON file including the synthetic messages, your drafts and the scores.
+
+![Practice a synthetic documentation ticket](docs/practice.jpg)
+
+Each tab uses a separate WebSocket and the same grader as the Python client. No keys or model calls are needed. Drafts never go to a customer. Keep the tab open. Reconnecting replays only confirmed answers on a fresh socket and checks the result before you continue. Reloading the page, closing the tab or starting another queue clears that tab's work. The browser seed control accepts signed 32-bit integers.
+
 ## Run locally
 
 Use Python 3.10+ in a virtual environment and run `python -m pip install .`. No model or credentials are required.

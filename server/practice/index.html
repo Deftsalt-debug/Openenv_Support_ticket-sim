@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Triage desk · Support practice</title>
+    <link rel="stylesheet" href="practice/style.css" />
+    <script src="practice/app.js" defer></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="bar wrap">
+        <h1>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" />
+            <path d="M8 21h5l3-9 6 17 4-12 2 4h4" /></svg
+          >Triage desk
+        </h1>
+        <button class="text" type="button" id="guideButton" aria-haspopup="dialog" disabled>
+          Guide
+        </button>
+        <button class="outline" type="button" id="setupButton" aria-haspopup="dialog" disabled>
+          New queue
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript
+        >Enable JavaScript to practise tickets. The API also works with the Python client.</noscript
+      >
+      <div class="notice" id="notice">
+        <span role="status" id="status">Connecting to the simulator…</span
+        ><button id="retry" class="outline" hidden type="button">Reconnect</button>
+      </div>
+      <section class="run" aria-label="Practice queue" hidden>
+        <div class="summary">
+          <strong id="mode"></strong>
+          <span id="number"></span>
+          <button type="button" class="text" id="review" aria-haspopup="dialog" disabled>Review</button>
+        </div>
+        <div id="segments" aria-hidden="true"></div>
+      </section>
+      <section class="workspace" id="desk" aria-labelledby="subject" hidden>
+        <article class="message">
+          <div class="ticket-line"><span id="ticket"></span><span id="channel"></span></div>
+          <h2 tabindex="-1" id="subject"></h2>
+          <p class="sender"><b id="customer"></b> <span id="tier"></span></p>
+          <p id="body"></p>
+          <dl class="facts" id="facts"></dl>
+        </article>
+        <form id="action">
+          <fieldset id="actionFields" disabled>
+            <legend class="visually-hidden">Triage this ticket</legend>
+            <fieldset class="priorities">
+              <legend>Priority</legend>
+              <div id="priority"></div>
+            </fieldset>
+            <div id="extra"></div>
+            <button class="primary" type="submit" id="submit">
+              Check decision <span aria-hidden="true">→</span>
+            </button>
+          </fieldset>
+        </form>
+      </section>
+      <section id="result" aria-labelledby="resultTitle" hidden>
+        <div class="ticket-line" id="graded"></div>
+        <h2 tabindex="-1" id="resultTitle"></h2>
+        <p id="last"></p>
+        <dl id="scores"></dl>
+        <ul id="penalties"></ul>
+        <div class="actions">
+          <button class="primary" type="button" id="next">Next ticket →</button>
+          <button class="outline" type="button" id="export">Save results</button>
+        </div>
+      </section>
+      <footer><span>Practice only · Synthetic tickets</span><span>No replies are sent.</span></footer>
+    </main>
+    <dialog id="settings" aria-labelledby="setupTitle">
+      <form id="setup">
+        <h2 id="setupTitle">Start a queue</h2>
+        <p>Choose the skills to practise. Reuse the same seed to repeat a queue.</p>
+        <label for="task">Exercise</label>
+        <select id="task" required></select>
+        <label for="seed">Queue seed</label>
+        <input type="number" id="seed" value="42" required min="-2147483648" max="2147483647" step="1" />
+        <p id="discard">Starting over clears this tab’s answers and draft.</p>
+        <div class="actions">
+          <button type="button" class="outline" data-dismiss>Keep queue</button
+          ><button class="primary" type="submit">Start queue</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <div class="summary">
+        <h2 id="guideTitle">Scoring guide</h2>
+        <button class="outline" data-dismiss>Close</button>
+      </div>
+      <p>Choose priority by impact and urgency. The queue score is the average of all ticket scores.</p>
+      <dl class="levels">
+        <div>
+          <dt>P0 · Critical</dt>
+          <dd>Service down, data loss or a security breach.</dd>
+        </div>
+        <div>
+          <dt>P1 · High</dt>
+          <dd>A key feature is broken, access is blocked or revenue is at risk.</dd>
+        </div>
+        <div>
+          <dt>P2 · Medium</dt>
+          <dd>Slower service, a smaller bug or a compliance question.</dd>
+        </div>
+        <div>
+          <dt>P3 · Low</dt>
+          <dd>Feedback, a documentation fix or a routine question.</dd>
+        </div>
+      </dl>
+      <details>
+        <summary>Full exercise instructions</summary>
+        <p id="instructions"></p>
+      </details>
+      <p id="heuristic" hidden>
+        Draft scores use length, names and keywords. Review the actual wording as well.
+      </p>
+    </dialog>
+    <dialog id="history" aria-labelledby="historyTitle">
+      <div class="summary">
+        <h2 id="historyTitle">Your decisions</h2>
+        <button class="outline" data-dismiss>Close</button>
+      </div>
+      <p id="average"></p>
+      <div id="records"></div>
+    </dialog>
+  </body>
+</html>

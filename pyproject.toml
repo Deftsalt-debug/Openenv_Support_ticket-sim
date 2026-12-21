@@ -71,3 +71,6 @@ exclude = "^build/|^dist/"
 [[tool.mypy.overrides]]
 module = "tests.*"
 disallow_untyped_defs = false
+
+[tool.setuptools.package-data]
+server = ["practice/*.html", "practice/*.css", "practice/*.js"]

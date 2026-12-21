@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from models import TriageAction, TriageObservation
+from server.practice_ui import router as practice_router
 from server.sessions import Sessions
 from server.support_triage_environment import SupportTriageEnvironment
 from tasks import TASK_REGISTRY
@@ -124,6 +125,7 @@ def response(data: dict[str, Any], status: int = 200) -> JSONResponse:
 
 app = FastAPI(title="Support Triage Environment", version="1.0.0", lifespan=lifespan)
 app.state.sessions = Sessions()
+app.include_router(practice_router)
 if ORIGINS:
     app.add_middleware(
         CORSMiddleware,
@@ -145,6 +147,7 @@ async def root() -> dict[str, Any]:
         "name": "support_triage_env",
         "version": "1.0.0",
         "status": "running",
+        "practice": "/practice",
         "endpoints": ["/reset", "/step", "/state", "/health", "/metadata", "/session", "/ws"],
     }
 
