@@ -53,6 +53,8 @@ The single worker holds up to 256 HTTP sessions in memory. Idle sessions expire 
 
 With uv and Make installed, run `uv sync --locked --extra dev --extra baseline` and `uv run --no-sync make verify` for lint, types, tests and a wheel. CI also exercises the container. The optional `openenv` extra installs the SDK.
 
+CI checks every PR update. On `codex/`, `pr/` and `dependabot/` branches, open a draft PR or use **Run workflow** in Actions for early feedback. Other branches still run on push.
+
 For a paid model run, configure `OPENAI_API_KEY` and use `uv run --no-sync triage-baseline --mode local`. Results go to `baseline_results.json`. The evaluation harness in `inference.py` uses `HF_TOKEN` or `API_KEY`, plus optional `MODEL_NAME` and `API_BASE_URL`. Only use providers you trust.
 
 [Scoring rules](tasks/graders.py) · [Task definitions](tasks/task_definitions.py) · [Audit and licensing question](AUDIT.md)

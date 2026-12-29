@@ -15,7 +15,7 @@ for the agent to triage, with rewards computed per-step by the grader.
 from __future__ import annotations
 
 import uuid
-from copy import deepcopy
+from collections import deque
 from datetime import datetime, timezone
 from typing import Any
 
@@ -53,8 +53,7 @@ class SupportTriageEnvironment:
     def _clear(self) -> None:
         self._episode_id: str = ""
         self._task: TaskDefinition | None = None
-        self._ticket_queue: list[LabeledTicket] = []
-        self._current_index: int = 0
+        self._ticket_queue: deque[LabeledTicket] = deque()
         self._step_count: int = 0
         self._step_rewards: list[float] = []
         self._action_history: list[dict[str, Any]] = []
@@ -90,8 +89,7 @@ class SupportTriageEnvironment:
         )
         self._task = task
         self._episode_id = str(uuid.uuid4())
-        self._ticket_queue = queue
-        self._current_index = 0
+        self._ticket_queue = deque(queue)
         self._step_count = 0
         self._step_rewards = []
         self._action_history = []
@@ -144,7 +142,7 @@ class SupportTriageEnvironment:
             raise RuntimeError("No task loaded. Call reset() first.")
 
         # Get current ticket and its ground truth
-        current_labeled = self._ticket_queue[self._current_index]
+        current_labeled = self._ticket_queue[0]
         ground_truth = current_labeled.ground_truth
         customer_name = current_labeled.ticket.customer_name
 
@@ -161,7 +159,8 @@ class SupportTriageEnvironment:
         self._step_rewards.append(step_reward)
         self._cumulative_reward += step_reward
         self._step_count += 1
-        self._current_index += 1
+        # Retain the grading record, but release the ticket and labels after this step.
+        self._ticket_queue.popleft()
 
         # Log the action
         self._action_history.append(
@@ -170,14 +169,14 @@ class SupportTriageEnvironment:
                 "ticket_id": current_labeled.ticket.ticket_id,
                 "action": action.model_dump(exclude_none=True),
                 "reward": step_reward,
-                "field_scores": grade_result.field_scores,
+                "field_scores": grade_result.field_scores.copy(),
                 "feedback": grade_result.feedback,
-                "penalties": grade_result.penalties,
+                "penalties": grade_result.penalties.copy(),
             }
         )
 
         # Check if episode is done
-        self._done = self._current_index >= len(self._ticket_queue)
+        self._done = not self._ticket_queue
 
         # Build next observation
         if self._done:
@@ -190,7 +189,7 @@ class SupportTriageEnvironment:
                     "task_id": self._task.task_id,
                     "episode_score": episode_score,
                     "step_count": self._step_count,
-                    "total_tickets": len(self._ticket_queue),
+                    "total_tickets": self._step_count,
                     "field_scores": grade_result.field_scores,
                     "grade_feedback": grade_result.feedback,
                     "penalties": grade_result.penalties,
@@ -206,7 +205,7 @@ class SupportTriageEnvironment:
                 cumulative_reward=self._cumulative_reward,
             )
         else:
-            next_ticket = self._ticket_queue[self._current_index].ticket
+            next_ticket = self._ticket_queue[0].ticket
             return TriageObservation(
                 done=False,
                 reward=step_reward,
@@ -221,7 +220,7 @@ class SupportTriageEnvironment:
                 ticket=next_ticket.model_copy(),
                 task_id=self._task.task_id,
                 task_instructions=self._task.instructions,
-                tickets_remaining=(len(self._ticket_queue) - self._current_index - 1),
+                tickets_remaining=len(self._ticket_queue) - 1,
                 step_feedback=(f"Step {self._step_count}: {grade_result.feedback}"),
                 cumulative_reward=self._cumulative_reward,
             )
@@ -238,16 +237,28 @@ class SupportTriageEnvironment:
         Provides full visibility into the episode for debugging,
         logging, and RL training infrastructure.
         """
+        total = self._step_count + len(self._ticket_queue)
+        # These three containers hold only scalar values. Give callers independent
+        # snapshots without recursively walking every action and score at each poll.
+        history = [
+            {
+                **entry,
+                "action": entry["action"].copy(),
+                "field_scores": entry["field_scores"].copy(),
+                "penalties": entry["penalties"].copy(),
+            }
+            for entry in self._action_history
+        ]
         return TriageState(
             episode_id=self._episode_id or "no-episode",
             task_id=self._task.task_id if self._task else "none",
             step_count=self._step_count,
-            total_tickets=len(self._ticket_queue),
-            tickets_completed=self._current_index,
+            total_tickets=total,
+            tickets_completed=self._step_count,
             cumulative_reward=round(self._cumulative_reward, 4),
-            max_possible_reward=float(len(self._ticket_queue)),
+            max_possible_reward=float(total),
             done=self._done,
-            action_history=deepcopy(self._action_history),
+            action_history=history,
             start_time=self._start_time,
             elapsed_steps=self._step_count,
         )

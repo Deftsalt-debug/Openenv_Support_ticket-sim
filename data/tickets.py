@@ -16,8 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import random
-from copy import deepcopy
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from models import (
     Category,
@@ -653,9 +652,12 @@ def generate_ticket_pool(
             has_attachments=template["has_attachments"],
         )
 
-        selected.append(
-            LabeledTicket(ticket=ticket, ground_truth=deepcopy(template["ground_truth"]))
+        # Only the response elements are mutable. Every ticket still owns its labels.
+        labels: GroundTruth = template["ground_truth"]
+        ground_truth = replace(
+            labels, required_response_elements=labels.required_response_elements.copy()
         )
+        selected.append(LabeledTicket(ticket=ticket, ground_truth=ground_truth))
 
     rng.shuffle(selected)
     return selected
