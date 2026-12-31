@@ -18,11 +18,14 @@ def test_hard_queue_samples_every_scenario_without_replacement() -> None:
 
 
 def test_labels_are_isolated() -> None:
-    first = generate_ticket_pool("task_2")[0]
+    pool = generate_ticket_pool("task_1", num_tickets=10)
+    first, repeat = [t for t in pool if t.ticket.subject == pool[0].ticket.subject]
+    first.ground_truth.explanation = "changed"
     first.ground_truth.required_response_elements.append("changed")
-    assert (
-        "changed" not in generate_ticket_pool("task_2")[0].ground_truth.required_response_elements
-    )
+    fresh = generate_ticket_pool("task_1", num_tickets=10)[0]
+    for other in (repeat, fresh):
+        assert other.ground_truth.explanation != "changed"
+        assert "changed" not in other.ground_truth.required_response_elements
 
 
 @pytest.mark.parametrize("size", [0, -1])
@@ -45,9 +48,39 @@ def test_blank_draft_and_no_name() -> None:
 
 def test_mutating_a_snapshot_does_not_change_history() -> None:
     env = SupportTriageEnvironment()
-    env.reset()
-    env.step(TriageAction())
-    env.state.action_history[0]["field_scores"]["priority"] = 99
-    assert env.state.action_history[0]["field_scores"]["priority"] == 0
+    env.reset("task_3")
+    obs = env.step(TriageAction(draft_response="Hello"))
+    before = env.state.model_dump()
+    obs.metadata["field_scores"].clear()
+    obs.metadata["penalties"].append("changed")
+    snapshot = env.state.action_history[0]
+    snapshot["action"].clear()
+    snapshot["field_scores"]["priority"] = 99
+    snapshot["penalties"].clear()
+    snapshot["reward"] = -1
+    assert env.state.model_dump() == before
     env.close()
+    assert env.state.action_history == []
+
+
+@pytest.mark.parametrize("task_id", ["task_1", "task_2", "task_3"])
+def test_graded_tickets_leave_the_queue_but_stay_in_history(task_id: str) -> None:
+    env = SupportTriageEnvironment()
+    queue = generate_ticket_pool(task_id)
+    total = len(queue)
+    obs = env.reset(task_id)
+    for completed, entry in enumerate(queue, start=1):
+        assert obs.ticket == entry.ticket
+        assert obs.tickets_remaining == total - completed
+        obs = env.step(TriageAction(priority=entry.ground_truth.priority))
+        state = env.state
+        assert len(env._ticket_queue) == total - completed
+        assert state.total_tickets == state.max_possible_reward == total
+        assert state.tickets_completed == state.step_count == completed
+        assert state.action_history[-1]["ticket_id"] == entry.ticket.ticket_id
+        assert state.done == obs.done == (completed == total)
+    assert obs.metadata["total_tickets"] == total
+    assert len(env.state.action_history) == total
+    env.reset(task_id)
+    assert env.state.tickets_completed == 0
     assert env.state.action_history == []

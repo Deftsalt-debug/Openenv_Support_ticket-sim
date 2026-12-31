@@ -1,9 +1,19 @@
 name: Verify
 on:
   push:
+    # PR branches run the merge check once. Other branches keep pre-PR checks.
+    branches-ignore: ['codex/**', 'dependabot/**', 'pr/**']
+    tags: ['**']
   pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   package:
     runs-on: ubuntu-latest
