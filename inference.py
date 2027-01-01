@@ -78,7 +78,6 @@ def build_ticket_prompt(obs: TriageObservation) -> str:
     if not ticket:
         return "No ticket available."
 
-    task_hint = ""
     if obs.task_id == "task_1":
         task_hint = 'Set only "priority". Example: {"priority": "P1_HIGH"}'
     elif obs.task_id == "task_2":
@@ -98,11 +97,6 @@ Channel: {ticket.channel} | Previous tickets: {ticket.previous_tickets} | Accoun
 
 {task_hint}
 Respond with ONLY a JSON object."""
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Response parsing
-# ─────────────────────────────────────────────────────────────────────────────
 
 
 def main() -> None:
@@ -138,7 +132,6 @@ def run(client: Any, env_client: SupportTriageClient) -> None:
                 step += 1
                 ticket_prompt = build_ticket_prompt(obs)
 
-                # Call LLM via OpenAI client
                 error_msg = None
                 try:
                     completion = client.chat.completions.create(
@@ -156,7 +149,6 @@ def run(client: Any, env_client: SupportTriageClient) -> None:
                     error_msg = type(exc).__name__
                     response_text = "{}"
 
-                # Parse and step
                 parsed = parse_llm_response(response_text)
                 action = dict_to_action(parsed)
                 action_str = json.dumps(action.model_dump(exclude_none=True))
@@ -175,9 +167,6 @@ def run(client: Any, env_client: SupportTriageClient) -> None:
                     done=done,
                     error=error_msg,
                 )
-
-                if done:
-                    break
 
             # Compute score in [0, 1]
             score = sum(rewards) / len(rewards) if rewards else 0.0
