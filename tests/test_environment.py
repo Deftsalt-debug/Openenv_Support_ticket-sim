@@ -134,7 +134,6 @@ class TestDataGeneration:
         """Same seed produces identical ticket pools."""
         pool1 = generate_ticket_pool("task_1", seed=42)
         pool2 = generate_ticket_pool("task_1", seed=42)
-        assert len(pool1) == len(pool2)
         for t1, t2 in zip(pool1, pool2, strict=True):
             assert t1.ticket.ticket_id == t2.ticket.ticket_id
             assert t1.ticket.subject == t2.ticket.subject
@@ -349,7 +348,6 @@ class TestGraders:
         bad = TriageAction(priority=Priority.P3_LOW)
         r1 = grade_action(good, gt, "task_1")
         r2 = grade_action(bad, gt, "task_1")
-        assert r1.total_score != r2.total_score
         assert r1.total_score > r2.total_score
 
     def test_episode_score_computation(self):
@@ -394,7 +392,6 @@ class TestEnvironment:
             assert obs.reward is not None
             assert 0.0 <= obs.reward <= 1.0
 
-        assert obs.done
         assert step_count == 5  # Task 1 has 5 tickets
 
     def test_reward_range(self):
@@ -456,8 +453,6 @@ class TestEnvironment:
         obs = self.env.reset(task_id="task_1", seed=42)
 
         # We need to match the shuffled order
-        # Instead, just check that a correct priority gets 1.0
-        # by using the ticket from the observation
         rewards = []
         for lt in pool:
             action = TriageAction(priority=lt.ground_truth.priority)

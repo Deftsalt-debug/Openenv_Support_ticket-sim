@@ -97,7 +97,6 @@ class SupportTriageEnvironment:
         self._cumulative_reward = 0.0
         self._start_time = datetime.now(timezone.utc).isoformat()
 
-        # Return the first ticket
         first_ticket = self._ticket_queue[0].ticket
 
         return TriageObservation(
@@ -141,12 +140,10 @@ class SupportTriageEnvironment:
         if self._task is None:
             raise RuntimeError("No task loaded. Call reset() first.")
 
-        # Get current ticket and its ground truth
         current_labeled = self._ticket_queue[0]
         ground_truth = current_labeled.ground_truth
         customer_name = current_labeled.ticket.customer_name
 
-        # Grade the action
         grade_result = grade_action(
             action=action,
             ground_truth=ground_truth,
@@ -162,7 +159,6 @@ class SupportTriageEnvironment:
         # Retain the grading record, but release the ticket and labels after this step.
         self._ticket_queue.popleft()
 
-        # Log the action
         self._action_history.append(
             {
                 "step": self._step_count,
@@ -175,7 +171,6 @@ class SupportTriageEnvironment:
             }
         )
 
-        # Check if episode is done
         self._done = not self._ticket_queue
 
         # Build next observation

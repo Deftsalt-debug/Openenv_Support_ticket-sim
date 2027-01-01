@@ -126,7 +126,6 @@ def run_episode(
         print(f"  TASK: {task_id} | Model: {model} | Seed: {seed}")
         print(f"{'=' * 60}")
 
-    # Reset
     obs = client.reset(task_id=task_id, seed=seed)
     system_prompt = build_system_prompt(obs.task_instructions)
 
@@ -143,7 +142,6 @@ def run_episode(
             print(f"\n  Step {step_count}: Ticket {ticket.ticket_id if ticket else 'N/A'}")
             print(f"  Subject: {ticket.subject[:60] if ticket else 'N/A'}...")
 
-        # Call LLM
         try:
             completion = openai_client.chat.completions.create(
                 model=model,
@@ -159,7 +157,6 @@ def run_episode(
             print(f"  Provider error: {type(e).__name__}", file=sys.stderr)
             response_text = "{}"
 
-        # Parse and create action
         parsed = parse_llm_response(response_text)
         action = dict_to_action(parsed)
 
@@ -167,7 +164,6 @@ def run_episode(
             action_summary = action.model_dump(exclude_none=True)
             print(f"  Action: {json.dumps(action_summary, indent=2)[:200]}")
 
-        # Step
         obs = client.step(action)
         step_rewards.append(obs.reward or 0.0)
 
@@ -235,13 +231,11 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    # Initialize client
     if args.mode == "local":
         client = SupportTriageClient.local()
     else:
         client = SupportTriageClient.remote(args.base_url)
 
-    # Initialize OpenAI client
     openai_client = get_openai_client()
 
     print("╔══════════════════════════════════════════════════════════╗")
